@@ -1,0 +1,24 @@
+.cht-repo {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+}
+.cht-branch {
+  padding: 1px 4px;
+  color: var(--badge-fg);
+  background: var(--badge-bg);
+  border-radius: 3px;
+}
+.cht-stats {
+  display: inline-flex;
+  gap: 6px;
+  font-size: var(--font-size-small);
+  font-variant-numeric: tabular-nums;
+}
+.cht-add {
+  color: var(--vcs-added);
+}
+.cht-del {
+  color: var(--vcs-deleted);
+}

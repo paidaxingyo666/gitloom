@@ -1,0 +1,742 @@
+/*
+ * 设计令牌。组件只能引用变量，不得写死颜色。
+ * 数值为 IntelliJ 2026.1 Islands Dark / Islands Light 主题求值结果（见规格 09-visual）。
+ * 上半部分的 :root 是尺寸与项目约定名；带 data-theme 的两块按 IDEA 主题键命名，存放实际色值。
+ */
+:root {
+  /* 中日韩界面用系统字体，仅英文界面使用 Inter（与 IDEA 一致）。 */
+  --font-ui: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei', 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', 'SF Mono', Menlo, Consolas, 'Cascadia Mono', 'PingFang SC', 'Microsoft YaHei UI', monospace;
+  --font-size: 13px;
+  --font-size-small: 12px;
+  --font-size-mono: 13px;
+  --line-height-mono: 1.2;
+  /* 微软雅黑的 700 在小字号下过重，标题统一 600。 */
+  --font-weight-bold: 600;
+  --row-height: 24px;
+  --log-row-height: 26px;
+  --radius-island: 10px;
+  --radius-popup: 8px;
+  --radius-control: 4px;
+  --radius-toolbar-button: 6px;
+  --gap-island: 6px;
+  --main-toolbar-height: 40px;
+  --stripe-width: 40px;
+  --statusbar-height: 32px;
+  --toolwindow-header-height: 41px;
+  --control-height: 28px;
+  --focus-width: 2px;
+  --scrollbar-width: 14px;
+
+  /* 外壳 */
+  --bg-editor: var(--ed-text-bg);
+  --bg-popup: var(--popup-bg);
+  --bg-dialog: var(--bg-panel);
+  --bg-tooltip: var(--tooltip-bg);
+  --border-popup: var(--popup-border);
+  /* 文字 */
+  --fg-link: var(--link);
+  /* 选择与悬停 */
+  --sel-bg: var(--sel);
+  --sel-bg-inactive: var(--sel-inactive);
+  --hover-bg: var(--hover-row);
+  --hover-icon-bg: var(--action-hover);
+  --pressed-icon-bg: var(--action-pressed);
+  --match-bg: var(--search-match);
+  --match-fg: var(--search-match-fg);
+  /* 控件 */
+  --btn-hover-bg: var(--btn-bg);
+  --btn-primary-hover-bg: var(--btn-primary-bg);
+  --btn-disabled-border: var(--btn-border-disabled);
+  --input-placeholder: var(--fg-secondary);
+  --focus: var(--focus-ring);
+  --focus-error: var(--input-error);
+  --focus-warning: var(--input-warning);
+  --tab-underline: var(--tab-sel-border);
+  --tab-underline-inactive: var(--tab-sel-border-inactive);
+  --progress-bg: var(--progress-track);
+  --progress-fg: var(--progress);
+  --badge-bg: var(--tag-label-bg);
+  --badge-fg: var(--tag-label-fg);
+  /* 横幅与通知 */
+  --banner-warning-bg: var(--banner-warn-bg);
+  --banner-warning-border: var(--banner-warn-border);
+  --banner-error-bg: var(--banner-err-bg);
+  --banner-error-border: var(--banner-err-border);
+  --banner-success-bg: var(--banner-ok-bg);
+  --banner-success-border: var(--banner-ok-border);
+  --notification-bg: var(--noti-bg);
+  --notification-border: var(--noti-border);
+  /* VCS 文件状态 */
+  --vcs-modified: var(--fs-modified);
+  --vcs-added: var(--fs-added);
+  --vcs-deleted: var(--fs-deleted);
+  --vcs-renamed: var(--fs-renamed);
+  --vcs-unversioned: var(--fs-unversioned);
+  --vcs-ignored: var(--fs-ignored);
+  --vcs-conflict: var(--fs-conflict);
+  /*
+   * 差异：bg 用于块内另有行内差异的整行（淡化底），inline 用于变化的词；
+   * 整块新增/删除（没有行内差异）时整行直接用 inline（即底色）。line 为概览条色。
+   */
+  --diff-added-bg: var(--diff-ins-weak);
+  --diff-added-inline: var(--diff-ins);
+  --diff-added-line: var(--diff-ins-stripe);
+  --diff-deleted-bg: var(--diff-del-weak);
+  --diff-deleted-inline: var(--diff-del);
+  --diff-deleted-line: var(--diff-del-stripe);
+  --diff-modified-bg: var(--diff-mod-weak);
+  --diff-modified-inline: var(--diff-mod);
+  --diff-modified-line: var(--diff-mod-stripe);
+  --diff-conflict-bg: var(--diff-conf-weak);
+  --diff-conflict-inline: var(--diff-conf);
+  --diff-conflict-line: var(--diff-conf-stripe);
+  --lst-added: var(--ls-added);
+  --lst-modified: var(--ls-modified);
+  --lst-deleted: var(--ls-deleted);
+  /* 日志 */
+  --log-row-current-branch: var(--log-current-branch-row);
+  --log-ref-head: var(--ref-head);
+  --log-ref-local: var(--ref-local);
+  --log-ref-remote: var(--ref-remote);
+  --log-ref-tag: var(--ref-tag);
+  /* 编辑器 */
+  --ed-fg: var(--ed-text-fg);
+  --ed-gutter-fg: var(--ed-lineno);
+  --ed-gutter-active-fg: var(--ed-lineno-active);
+  --ed-selection: var(--ed-sel);
+  --ed-search: var(--ed-find-bg);
+  --ed-search-current: var(--ed-sel);
+  --syn-function: var(--syn-func-decl);
+  --syn-type: var(--syn-ident);
+  --syn-property: var(--syn-field);
+  --syn-attribute: var(--syn-attr);
+}
+
+/* 紧凑模式（规格 §2.2）；行高由 theme.ts 与字号一起设置。 */
+:root[data-compact='true'] {
+  --radius-island: 8px;
+  --gap-island: 4px;
+  --main-toolbar-height: 32px;
+  --stripe-width: 32px;
+  --toolwindow-header-height: 31px;
+}
+
+:root:lang(en) {
+  --font-ui: 'Inter Variable', Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', sans-serif;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  /* 多仓库根列 */
+  --root-color-0: #603239;
+  --root-color-1: #375239;
+  --root-color-2: #383275;
+  --root-color-3: #614438;
+  --root-color-4: #1d4d4a;
+  --root-color-5: #5e4d33;
+  --root-color-6: #562b58;
+  --root-color-7: #624e3f;
+  --root-color-8: #0d573c;
+  --root-color-9: #3b3147;
+  --root-color-10: #204145;
+  --root-color-11: #503250;
+  --root-color-12: #594d36;
+  --root-color-13: #494b57;
+  /* 外壳与容器 */
+  --bg-window: #26282c;
+  --bg-toolbar: #26282c;
+  --bg-toolbar-inactive: #26282c;
+  --bg-stripe: #26282c;
+  --bg-statusbar: #26282c;
+  --border-toolwindow-header: #26282c;
+  --border: #26282c;
+  --border-contrast: #26282c;
+  --divider: #26282c;
+  --bg-island: #191a1c;
+  --border-island: #191a1c;
+  --bg-toolwindow-header: #191a1c;
+  --bg-editor-tabs: #191a1c;
+  --bg-panel: #191a1c;
+  --separator: #33353b;
+  --toolbar-separator: #ffffff21;
+  --titlebar-btn-hover: #ffffff17;
+  --statusbar-hover: #ffffff17;
+  --statusbar-pressed: #ffffff17;
+  --stripe-btn-hover: #ffffff17;
+  --statusbar-fg: #9fa2a8;
+  --stripe-btn-selected: #3871e1;
+  --stripe-btn-selected-fg: #ffffff;
+  /* 文字与链接 */
+  --fg: #d1d3d9;
+  --fg-muted: #9fa2a8;
+  --fg-secondary: #73767c;
+  --fg-shortcut: #73767c;
+  --fg-disabled: #4c4f56;
+  --fg-error: #f57e84;
+  --fg-warning: #d59637;
+  --fg-success: #6db083;
+  --link: #71a1fe;
+  --link-hover: #71a1fe;
+  /* 选中、悬停、拖放 */
+  --sel: #2a4371;
+  --tree-sel: #2a4371;
+  --table-sel: #2a4371;
+  --sel-fg: #d1d3d9;
+  --sel-inactive: #33353b;
+  --tree-sel-inactive: #33353b;
+  --tree-hash: #33353b;
+  --table-sel-inactive: #33353b;
+  --hover-row: #ffffff10;
+  --tree-hover: #ffffff10;
+  --table-grid: #26282c;
+  --table-header-sep: #26282c;
+  --table-stripe: #212326;
+  --drop-border: #3871e1;
+  --drop-row: #3573f026;
+  /* 按钮 */
+  --btn-bg: #191a1c00;
+  --btn-border: #40434a;
+  --btn-fg: #d1d3d9;
+  --btn-border-disabled: #33353b;
+  --btn-fg-disabled: #4c4f56;
+  --btn-primary-bg: #3871e1;
+  --btn-primary-border: #3871e1;
+  --focus-ring: #3871e1;
+  --action-focus: #3871e1;
+  --btn-primary-fg: #ffffff;
+  --btn-primary-split: #ffffff3b;
+  --btn-focus-inner: #191a1c;
+  --action-hover: #ffffff17;
+  --action-pressed: #ffffff29;
+  --run-green: #338555;
+  --run-red: #c54e58;
+  /* 输入控件 */
+  --input-bg: #191a1c;
+  --input-border: #40434a;
+  --input-bg-disabled: #191a1c;
+  --input-border-focus: #191a1c;
+  --input-border-disabled: #33353b;
+  --input-error: #c54e58;
+  --input-error-inactive: #6d3136;
+  --input-warning: #a56906;
+  --input-warning-inactive: #583e21;
+  --combo-bg: #26282c;
+  --segmented-sel: #26282c;
+  --combo-arrow: #9a9da1;
+  --combo-arrow-disabled: #585858;
+  --search-bg: #212326;
+  --search-border: #26282c;
+  --search-option-on: #2e4d89;
+  --segmented-sel-focus: #2e4d89;
+  --search-option-hover: #2f5eb9;
+  --search-match: #ba9752;
+  --segmented-sel-border: #5f6269;
+  /* 页签 */
+  --tab-sel-bg: #233558;
+  --tab-sel-border: #2e4d89;
+  --tab-sel-bg-inactive: #26282c;
+  --tab-row-line: #26282c;
+  --tab-sel-border-inactive: #40434a;
+  --tab-hover: #ffffff17;
+  /* 弹窗、菜单、提示 */
+  --popup-bg: #26282c;
+  --menu-bg: #26282c;
+  --popup-border: #33353b;
+  --tooltip-border: #33353b;
+  --popup-separator: #33353b;
+  --menu-separator: #33353b;
+  --popup-separator-fg: #73767c;
+  --popup-ad-fg: #73767c;
+  --popup-ad-bg: #26282c;
+  --menu-border: #33353b;
+  --menu-sel: #2a4371;
+  --menu-sel-fg: #d1d3d9;
+  --tooltip-fg: #d1d3d9;
+  --menu-fg-disabled: #4c4f56;
+  --tooltip-bg: #33353b;
+  --tooltip-info: #9fa2a8;
+  --tooltip-shortcut: #9fa2a8;
+  --vtip-err-bg: #56272b;
+  --vtip-err-border: #80383e;
+  --vtip-warn-bg: #44321d;
+  --vtip-warn-border: #694820;
+  /* 通知、横幅、进度、角标 */
+  --noti-bg: #33353b;
+  --noti-border: #33353b;
+  --noti-fg: #d1d3d9;
+  --noti-link: #71a1fe;
+  --noti-btn-border: #ffffff3b;
+  --noti-more-bg: #191a1c;
+  --noti-more-fg: #9fa2a8;
+  --banner-info-bg: #233558;
+  --banner-info-border: #2e4d89;
+  --banner-ok-bg: #203b2a;
+  --banner-ok-border: #29583c;
+  --banner-warn-bg: #44321d;
+  --banner-warn-border: #694820;
+  --banner-err-bg: #56272b;
+  --banner-err-border: #80383e;
+  --progress: #3871e1;
+  --progress-track: #40434a;
+  --progress-ind-start: #92b7ff;
+  --progress-ind-end: #366ace;
+  --progress-ok: #57965c;
+  --progress-fail: #bd5757;
+  --counter-bg: #73767c;
+  --counter-fg: #000000;
+  --badge-blue: #538af9;
+  --badge-green: #4e9d6c;
+  /* VCS 界面 */
+  --log-current-branch-row: #1d2336;
+  --filehistory-branch-row: #1d2336;
+  --log-unmatched-fg: #6f737a;
+  --log-ref-fg: #6f737a;
+  --ref-head: #f5d273;
+  --ref-local: #5fad65;
+  --ref-remote: #b589ec;
+  --ref-tag: #868a91;
+  --ref-other: #868a91;
+  --marker-popup-border: #43454a;
+  --merge-ok-fg: #57965c;
+  /* 欢迎页 */
+  --welcome-side-bg: #191a1c;
+  --welcome-bg: #191a1c;
+  --welcome-sep: #33353b;
+  --welcome-row-sel: #233558;
+  --welcome-row-hover: #ffffff10;
+  /* 编辑器 */
+  --ed-caret: #ced0d6;
+  --ed-annotation-last: #ced0d6;
+  --ed-caret-row: #1f2024;
+  --ed-sel: #214283;
+  --ed-lineno: #4b5059;
+  --ed-lineno-active: #a1a3ab;
+  --ed-indent: #323438;
+  --ed-right-margin: #323438;
+  --ed-indent-active: #4e5157;
+  --ed-tearline: #555555;
+  --ed-whitespace: #6f737a;
+  --ed-notification: #25324d;
+  --ed-annotation-fg: #8d9199;
+  /* 编辑器属性 */
+  --ed-text-fg: #bcbec4;
+  --ed-text-bg: #191a1c;
+  --ed-search-bg: #2d543f;
+  --ed-search-stripe: #42bd77;
+  --ed-find-fg: var(--ed-text-fg);
+  --ed-find-bg: #114957;
+  --ed-find-stripe: #72d6d6;
+  --ed-find-effect: #165e70;
+  --ed-write-bg: #66313f;
+  --ed-write-stripe: #fa7db1;
+  --ed-brace-bg: #43454a;
+  --ed-folded-fg: #868991;
+  --ed-folded-bg: #393b40;
+  --ed-link-fg: #548af7;
+  --ed-link-effect: #548af7;
+  --ed-link-visited-fg: #b189f5;
+  --ed-link-visited-effect: #b189f5;
+  --ed-error-stripe: #d64d5b;
+  --ed-error-effect: #fa6675;
+  --ed-warning-bg: transparent;
+  --ed-warning-stripe: #c29e4a;
+  --ed-warning-effect: #f2c55c;
+  --ed-typo-effect: #7ec482;
+  /* 文件状态 */
+  --fs-added: #73bd79;
+  --fs-copied: #73bd79;
+  --fs-added-outside: #73bd79;
+  --fs-modified: #70aeff;
+  --fs-renamed: #70aeff;
+  --fs-nested: #70aeff;
+  --fs-nested-imm: #70aeff;
+  --fs-deleted: #6f737a;
+  --fs-deleted-fs: #6f737a;
+  --fs-unversioned: #e88f89;
+  --fs-ignored: #d69a6b;
+  --fs-conflict: #de6a66;
+  --fs-conflict-both: #de6a66;
+  --fs-cl-conflict: #de6a66;
+  --fs-merged: #cf84cf;
+  --fs-unchanged: var(--fg);
+  /* 行状态标记 */
+  --ls-added: #549159;
+  --ls-ign-added: #549159;
+  --ls-modified: #375fad;
+  --ls-ign-modified: #375fad;
+  --ls-deleted: #868a91;
+  --ls-ign-deleted: #868a91;
+  --ls-ws: #52433d;
+  /* 语法 */
+  --syn-keyword: #cf8e6d;
+  --syn-string: #6aab73;
+  --syn-escape: #cf8e6d;
+  --syn-number: #2aacb8;
+  --syn-comment: #7a7e85;
+  --syn-block-comment: #7a7e85;
+  --syn-doc: #5f826b;
+  --syn-func-decl: #56a8f5;
+  --syn-func-call: #bcbec4;
+  --syn-const: #c77dbb;
+  --syn-static-field: #c77dbb;
+  --syn-field: #c77dbb;
+  --syn-static-method: #57aaf7;
+  --syn-meta: #b3ae60;
+  --syn-tag: #d5b778;
+  --syn-attr: #bcbec4;
+  --syn-entity: #56a8f5;
+  --syn-custom-tag: #2fbaa3;
+  --syn-ident: #bcbec4;
+  --syn-invalid: #f75464;
+  /* 差异：底色 / 淡化底 / 概览条 */
+  --diff-ins: #294436;
+  --diff-ins-weak: #1f2b26;
+  --diff-ins-stripe: #447152;
+  --diff-del: #484a4a;
+  --diff-del-weak: #2c2d2e;
+  --diff-del-stripe: #656e76;
+  --diff-mod: #385570;
+  --diff-mod-weak: #25323e;
+  --diff-mod-stripe: #43698d;
+  --diff-conf: #45302b;
+  --diff-conf-weak: #2b2322;
+  --diff-conf-stripe: #8f5247;
+  /* 其他 */
+  --diff-separator-bg: #2b2d30;
+  --diff-separator-wave: #555555;
+  --log-hover: #292a2c;
+  --rebase-graph: #87929a;
+  --tag-label-bg: #393b40;
+  --tag-label-fg: #868a91;
+  --search-match-fg: #000000;
+  --shadow-popup: 0 8px 24px rgb(0 0 0 / 36%);
+  --shadow-dialog: 0 16px 48px rgb(0 0 0 / 50%);
+  --checkbox-focus: #3574f0;
+  --toolwindow-header-inactive: transparent;
+  --syn-invalid-bg: transparent;
+  --ann-1: #2f5194;
+  --ann-2: #2d416b;
+  --ann-3: #283754;
+  --ann-4: #242d42;
+  --ann-5: #22252e;
+  --scrollbar: #80808059;
+  --scrollbar-hover: #8080808c;
+  --ed-scrollbar: #a6a6a647;
+  --ed-scrollbar-hover: #a6a6a659;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  /* 多仓库根列 */
+  --root-color-0: #ffe3ea;
+  --root-color-1: #e3f7e7;
+  --root-color-2: #e3e1f7;
+  --root-color-3: #ffefe3;
+  --root-color-4: #d5eceb;
+  --root-color-5: #fff5db;
+  --root-color-6: #fee4ff;
+  --root-color-7: #e8e2dd;
+  --root-color-8: #d5f2e8;
+  --root-color-9: #efe5ff;
+  --root-color-10: #daf4f5;
+  --root-color-11: #ece0ec;
+  --root-color-12: #fdf0d7;
+  --root-color-13: #ebecf0;
+  /* 外壳与容器 */
+  --bg-window: #e9eaee;
+  --bg-toolbar: #e9eaee;
+  --bg-toolbar-inactive: #e9eaee;
+  --bg-stripe: #e9eaee;
+  --bg-statusbar: #e9eaee;
+  --border-toolwindow-header: #e9eaee;
+  --border: #e9eaee;
+  --border-contrast: #e9eaee;
+  --divider: #e9eaee;
+  --bg-island: #ffffff;
+  --border-island: #ffffff;
+  --bg-toolwindow-header: #ffffff;
+  --bg-editor-tabs: #ffffff;
+  --bg-panel: #f7f8f9;
+  --separator: #e9eaee;
+  --toolbar-separator: #00000020;
+  --titlebar-btn-hover: #00000012;
+  --statusbar-hover: #00000012;
+  --statusbar-pressed: #00000012;
+  --stripe-btn-hover: #00000012;
+  --statusbar-fg: #5f6269;
+  --stripe-btn-selected: #3871e1;
+  --stripe-btn-selected-fg: #ffffff;
+  /* 文字与链接 */
+  --fg: #000000;
+  --fg-muted: #5f6269;
+  --fg-secondary: #73767c;
+  --fg-shortcut: #73767c;
+  --fg-disabled: #9fa2a8;
+  --fg-error: #c54e58;
+  --fg-warning: #a56906;
+  --fg-success: #338555;
+  --link: #2f5eb9;
+  --link-hover: #2f5eb9;
+  /* 选中、悬停、拖放 */
+  --sel: #d0dffe;
+  --tree-sel: #d0dffe;
+  --table-sel: #d0dffe;
+  --sel-fg: #000000;
+  --sel-inactive: #e9eaee;
+  --tree-sel-inactive: #e9eaee;
+  --tree-hash: #e9eaee;
+  --table-sel-inactive: #e9eaee;
+  --hover-row: #00000008;
+  --tree-hover: #00000008;
+  --table-grid: #e9eaee;
+  --table-header-sep: #e9eaee;
+  --table-stripe: #ffffff;
+  --drop-border: #3871e1;
+  --drop-row: #3573f026;
+  /* 按钮 */
+  --btn-bg: #ffffff;
+  --btn-border: #d1d3d9;
+  --btn-fg: #000000;
+  --btn-border-disabled: #dddfe4;
+  --btn-fg-disabled: #9fa2a8;
+  --btn-primary-bg: #3871e1;
+  --btn-primary-border: #3871e1;
+  --focus-ring: #3871e1;
+  --action-focus: #3871e1;
+  --btn-primary-fg: #ffffff;
+  --btn-primary-split: #ffffff45;
+  --btn-focus-inner: #f7f8f9;
+  --action-hover: #00000012;
+  --action-pressed: #00000020;
+  --run-green: #4e9d6c;
+  --run-red: #e4656e;
+  /* 输入控件 */
+  --input-bg: #ffffff;
+  --input-border: #d1d3d9;
+  --input-bg-disabled: #f7f8f9;
+  --input-border-focus: #f7f8f9;
+  --input-border-disabled: #dddfe4;
+  --input-error: #e4656e;
+  --input-error-inactive: #ffc4c5;
+  --input-warning: #c28013;
+  --input-warning-inactive: #f4cd9a;
+  --combo-bg: #ffffff;
+  --segmented-sel: #ffffff;
+  --combo-arrow: #6e6e6e;
+  --combo-arrow-disabled: #ababab;
+  --search-bg: #f7f8f9;
+  --search-border: #e9eaee;
+  --search-option-on: #d0dffe;
+  --segmented-sel-focus: #d0dffe;
+  --search-option-hover: #bdd3ff;
+  --search-match: #fee6b1;
+  --segmented-sel-border: #b5b7bd;
+  /* 页签 */
+  --tab-sel-bg: #e3ebfe;
+  --tab-sel-border: #a7c5ff;
+  --tab-sel-bg-inactive: #e9eaee;
+  --tab-row-line: #e9eaee;
+  --tab-sel-border-inactive: #d1d3d9;
+  --tab-hover: #00000012;
+  /* 弹窗、菜单、提示 */
+  --popup-bg: #ffffff;
+  --menu-bg: #ffffff;
+  --popup-border: #d1d3d9;
+  --tooltip-border: #d1d3d9;
+  --popup-separator: #e9eaee;
+  --menu-separator: #e9eaee;
+  --popup-separator-fg: #73767c;
+  --popup-ad-fg: #73767c;
+  --popup-ad-bg: #f7f8f9;
+  --menu-border: #e9eaee;
+  --menu-sel: #d0dffe;
+  --menu-sel-fg: #000000;
+  --tooltip-fg: #000000;
+  --menu-fg-disabled: #9fa2a8;
+  --tooltip-bg: #ffffff;
+  --tooltip-info: #5f6269;
+  --tooltip-shortcut: #73767c;
+  --vtip-err-bg: #fff6f5;
+  --vtip-err-border: #ffc4c5;
+  --vtip-warn-bg: #fff6e9;
+  --vtip-warn-border: #f4cd9a;
+  /* 通知、横幅、进度、角标 */
+  --noti-bg: #ffffff;
+  --noti-border: #d1d3d9;
+  --noti-fg: #000000;
+  --noti-link: #2f5eb9;
+  --noti-btn-border: #d1d3d9;
+  --noti-more-bg: #f7f8f9;
+  --noti-more-fg: #5f6269;
+  --banner-info-bg: #f7f8ff;
+  --banner-info-border: #bdd3ff;
+  --banner-ok-bg: #f5faf3;
+  --banner-ok-border: #bbdbc2;
+  --banner-warn-bg: #fff6e9;
+  --banner-warn-border: #f4cd9a;
+  --banner-err-bg: #fff6f5;
+  --banner-err-border: #ffc4c5;
+  --progress: #3871e1;
+  --progress-track: #dddfe4;
+  --progress-ind-start: #a7c5ff;
+  --progress-ind-end: #3871e1;
+  --progress-ok: #4e9d6c;
+  --progress-fail: #e4656e;
+  --counter-bg: #8b8e94;
+  --counter-fg: #ffffff;
+  --badge-blue: #3871e1;
+  --badge-green: #338555;
+  /* VCS 界面 */
+  --log-current-branch-row: #edf3ff;
+  --filehistory-branch-row: #edf3ff;
+  --log-unmatched-fg: #818594;
+  --log-ref-fg: #6c707e;
+  --ref-head: #ffaf0f;
+  --ref-local: #369650;
+  --ref-remote: #834df0;
+  --ref-tag: #6c707e;
+  --ref-other: #6c707e;
+  --marker-popup-border: #dfe1e5;
+  --merge-ok-fg: #1f7536;
+  /* 欢迎页 */
+  --welcome-side-bg: #f7f8f9;
+  --welcome-bg: #ffffff;
+  --welcome-sep: #e9eaee;
+  --welcome-row-sel: #e3ebfe;
+  --welcome-row-hover: #00000008;
+  /* 编辑器 */
+  --ed-caret: #000000;
+  --ed-annotation-last: #000000;
+  --ed-caret-row: #f5f8fe;
+  --ed-sel: #a6d2ff;
+  --ed-lineno: #aeb3c2;
+  --ed-lineno-active: #767a8a;
+  --ed-indent: #ebecf0;
+  --ed-right-margin: #ebecf0;
+  --ed-indent-active: #aeb3c2;
+  --ed-tearline: #d4d4d4;
+  --ed-whitespace: #adadad;
+  --ed-notification: #fff8e3;
+  --ed-annotation-fg: #5a5d6b;
+  /* 编辑器属性 */
+  --ed-text-fg: #080808;
+  --ed-text-bg: #ffffff;
+  --ed-search-bg: #ccccff;
+  --ed-search-stripe: #8e8eb2;
+  --ed-find-fg: #000000;
+  --ed-find-bg: #fcd47e;
+  --ed-find-stripe: #c47233;
+  --ed-find-effect: transparent;
+  --ed-write-bg: #ffcdff;
+  --ed-write-stripe: #b28fb2;
+  --ed-brace-bg: #93d9d9;
+  --ed-folded-fg: #414d41;
+  --ed-folded-bg: #e9f5e6;
+  --ed-link-fg: #006dcc;
+  --ed-link-effect: #006dcc;
+  --ed-link-visited-fg: #8552c6;
+  --ed-link-visited-effect: #8552c6;
+  --ed-error-stripe: #cf5b56;
+  --ed-error-effect: #ff0000;
+  --ed-warning-bg: #fcf4d4;
+  --ed-warning-stripe: #f2bf57;
+  --ed-warning-effect: transparent;
+  --ed-typo-effect: #b0d1ab;
+  /* 文件状态 */
+  --fs-added: #067d17;
+  --fs-copied: #067d17;
+  --fs-added-outside: #067d17;
+  --fs-modified: #0033b3;
+  --fs-renamed: #0033b3;
+  --fs-nested: #0033b3;
+  --fs-nested-imm: #0033b3;
+  --fs-deleted: #6c707e;
+  --fs-deleted-fs: #6c707e;
+  --fs-unversioned: #b23247;
+  --fs-ignored: #8c4f00;
+  --fs-conflict: #de1b2e;
+  --fs-conflict-both: #de1b2e;
+  --fs-cl-conflict: #de1b2e;
+  --fs-merged: #643cb8;
+  --fs-unchanged: var(--fg);
+  /* 行状态标记 */
+  --ls-added: #7fc784;
+  --ls-ign-added: #7fc784;
+  --ls-modified: #88adf7;
+  --ls-ign-modified: #88adf7;
+  --ls-deleted: #767a8a;
+  --ls-ign-deleted: #767a8a;
+  --ls-ws: #f7e2cb;
+  /* 语法 */
+  --syn-keyword: #0033b3;
+  --syn-string: #067d17;
+  --syn-escape: #0037a6;
+  --syn-number: #1750eb;
+  --syn-comment: #8c8c8c;
+  --syn-block-comment: #8c8c8c;
+  --syn-doc: #8c8c8c;
+  --syn-func-decl: #00627a;
+  --syn-func-call: var(--ed-text-fg);
+  --syn-const: #871094;
+  --syn-static-field: #871094;
+  --syn-field: #871094;
+  --syn-static-method: #00627a;
+  --syn-meta: #9e880d;
+  --syn-tag: var(--ed-text-fg);
+  --syn-attr: #174ad4;
+  --syn-entity: #174be6;
+  --syn-custom-tag: #008077;
+  --syn-ident: #000000;
+  --syn-invalid: #f75464;
+  /* 差异：底色 / 淡化底 / 概览条 */
+  --diff-ins: #bee6be;
+  --diff-ins-weak: #e5f5e5;
+  --diff-ins-stripe: #aadeaa;
+  --diff-del: #d6d6d6;
+  --diff-del-weak: #efefef;
+  --diff-del-stripe: #c8c8c8;
+  --diff-mod: #c2d8f2;
+  --diff-mod-weak: #e7effa;
+  --diff-mod-stripe: #b6d2f2;
+  --diff-conf: #ffd5cc;
+  --diff-conf-weak: #ffeeeb;
+  --diff-conf-stripe: #ffc8bd;
+  /* 其他 */
+  --diff-separator-bg: #e4e6eb;
+  --diff-separator-wave: #d0d0d0;
+  --log-hover: #e9eaec;
+  --rebase-graph: #aeb9c0;
+  --tag-label-bg: #ebecf0;
+  --tag-label-fg: #494b57;
+  --search-match-fg: #323232;
+  --shadow-popup: 0 8px 24px rgb(0 0 0 / 16%);
+  --shadow-dialog: 0 16px 48px rgb(0 0 0 / 28%);
+  --checkbox-focus: #3574f0;
+  --toolwindow-header-inactive: rgb(255 255 255 / 11.8%);
+  --syn-invalid-bg: #ffcccc;
+  --ann-1: #a1bef7;
+  --ann-2: #c9dafb;
+  --ann-3: #dee8fc;
+  --ann-4: #edf2fa;
+  --ann-5: #f7f8fa;
+  --scrollbar: #73737333;
+  --scrollbar-hover: #73737347;
+  --ed-scrollbar: #73737333;
+  --ed-scrollbar-hover: #73737347;
+}
+
+/* 亮色菜单边框在 Windows 上更深；mac 的滑块用纯黑半透明。 */
+:root[data-theme='light'][data-platform='windows'] {
+  --menu-border: #d1d3d9;
+}
+:root[data-theme='light'][data-platform='macos'] {
+  --scrollbar: #00000033;
+  --scrollbar-hover: #00000080;
+  --ed-scrollbar: #00000033;
+  --ed-scrollbar-hover: #00000080;
+}
+:root[data-theme='dark'][data-platform='macos'] {
+  --ed-scrollbar: #ffffff26;
+  --ed-scrollbar-hover: #ffffff4d;
+}

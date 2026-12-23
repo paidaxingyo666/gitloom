@@ -1,0 +1,31 @@
+.demo {
+  display: grid;
+  grid-template-columns: 380px 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: var(--gap-island);
+  height: 100vh;
+  padding: 6px;
+  box-sizing: border-box;
+}
+.demo-island {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--bg-island);
+  border-radius: var(--radius-island);
+}
+.demo-bar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 12px;
+  height: 40px;
+  padding: 0 12px;
+}
+.demo-log {
+  overflow: hidden;
+  white-space: nowrap;
+  color: var(--fg-secondary);
+}

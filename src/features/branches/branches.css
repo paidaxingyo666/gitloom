@@ -1,0 +1,219 @@
+.br-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.br-fill {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.br-grow {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.br-box {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  overflow: hidden;
+}
+
+.br-gap {
+  margin-top: 8px;
+}
+
+.br-gray {
+  color: var(--fg-secondary);
+}
+
+.br-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.br-row > .field,
+.br-row > .combo {
+  flex: 1 1 auto;
+}
+
+/* 标签与控件两列对齐的表单。 */
+.br-grid {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  align-items: center;
+  gap: 10px 8px;
+}
+
+.br-grid > .br-wide {
+  grid-column: 2;
+}
+
+.br-grid > .br-top {
+  align-self: start;
+  padding-top: 5px;
+}
+
+.br-checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+}
+
+.br-warn {
+  display: flex;
+  gap: 6px;
+  max-width: 420px;
+}
+
+.br-warn > .icon {
+  flex: none;
+}
+
+/* 传入、传出计数 */
+.br-io {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 1px;
+  margin-left: 6px;
+  font-size: var(--font-size-small);
+}
+
+.br-in {
+  color: var(--badge-blue);
+}
+
+.br-out {
+  color: var(--badge-green);
+}
+
+.br-wrap {
+  overflow-wrap: anywhere;
+}
+
+.br-indent {
+  margin-left: 22px;
+}
+
+.br-prewrap {
+  white-space: pre-wrap;
+}
+
+.br-tool > .toolbar {
+  flex: none;
+  padding: 2px 4px;
+  border-bottom: 1px solid var(--border);
+}
+
+.br-remote-indent {
+  padding-left: 30px;
+}
+
+/* 左侧竖向工具栏 + 内容。 */
+.br-side {
+  display: flex;
+  height: 100%;
+  min-width: 0;
+}
+
+.br-side-bar {
+  flex: none;
+  border-right: 1px solid var(--border);
+}
+
+.br-under {
+  flex: 1 1 auto;
+}
+
+.br-picker input {
+  cursor: default;
+}
+
+.br-panel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+.br-panel > .toolbar {
+  flex: none;
+  border-bottom: 1px solid var(--border);
+}
+
+.br-compare-note {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.br-filter {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 4px 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.br-filter > .ellipsis {
+  flex: 0 1 auto;
+}
+
+.br-dash-search {
+  flex: none;
+  padding: 4px 6px;
+}
+
+.br-dashboard .br-no-match {
+  background: var(--banner-error-bg);
+}
+
+.br-star {
+  display: inline-flex;
+}
+
+.br-clean {
+  gap: 10px;
+}
+
+.br-clean > .br-row {
+  flex: none;
+}
+
+.br-row > label {
+  flex: none;
+}
+
+/* 只有主工作树时表格只占一行，其余留给提示。 */
+.br-only {
+  display: flex;
+  flex: none;
+  height: 32px;
+}
+
+.br-dash-search .search-field,
+.br-dash-search .field {
+  width: 100%;
+}
+
+/* 计数紧跟名称；固定在右端会在面板较窄时盖住分支名。 */
+.br-dashboard .tr-end {
+  position: static;
+  margin-left: 0;
+  background: none;
+}
+.br-dashboard .tr-end::after {
+  content: none;
+}

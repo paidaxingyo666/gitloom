@@ -1,0 +1,276 @@
+.set {
+  height: 100%;
+}
+
+.set-side {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  background: var(--bg-panel);
+}
+
+.set-side > :last-child {
+  flex: 1;
+  min-height: 0;
+}
+
+.set-search {
+  padding: 8px 12px;
+}
+
+.set-main {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+}
+
+.set-title {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  height: 40px;
+  padding: 0 20px;
+}
+
+.set-crumbs {
+  font-weight: var(--font-weight-bold);
+}
+
+.set-page {
+  flex: 1;
+  min-height: 0;
+  padding: 4px 20px 20px;
+  overflow: auto;
+}
+
+.set-page-fill {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.set-group + .set-group {
+  margin-top: 16px;
+}
+
+.set-group-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.set-group-title::after {
+  flex: 1;
+  height: 1px;
+  background: var(--separator);
+  content: '';
+}
+
+.set-group-title ~ .set-field {
+  margin-left: 20px;
+}
+
+.set-field {
+  display: flex;
+  align-items: baseline;
+  min-height: 28px;
+  padding: 4px 6px;
+  border-radius: var(--radius-control);
+}
+
+.set-group-title ~ .set-field.set-indent {
+  margin-left: 40px;
+}
+
+.set-hit {
+  outline: 1px solid var(--search-match);
+  outline-offset: -1px;
+}
+
+.set-label {
+  flex: none;
+  width: 170px;
+  padding-right: 12px;
+}
+
+.set-disabled .set-label {
+  color: var(--fg-disabled);
+}
+
+.set-control {
+  flex: 1;
+  min-width: 0;
+}
+
+.set-comment {
+  margin-top: 4px;
+  color: var(--fg-secondary);
+  font-size: var(--font-size-small);
+  line-height: 1.4;
+}
+
+.set-inline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.set-test {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 24px;
+  margin-top: 4px;
+  color: var(--fg-muted);
+}
+
+.set-error {
+  color: var(--fg-error);
+  overflow-wrap: anywhere;
+}
+
+.set-map {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+}
+
+.set-map-list {
+  flex: 1;
+  min-height: 120px;
+  overflow: auto;
+  border: 1px solid var(--input-border);
+  border-radius: var(--radius-control);
+}
+
+.set-map-list:focus {
+  border-color: var(--focus-ring);
+}
+
+.set-map-head,
+.set-map-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: var(--row-height);
+  padding: 0 8px;
+}
+
+.set-map-head {
+  color: var(--fg-muted);
+  border-bottom: 1px solid var(--separator);
+}
+
+.set-map-head > :first-child,
+.set-map-row > .ellipsis {
+  flex: 1;
+}
+
+.set-map-vcs {
+  flex: none;
+  width: 110px;
+}
+
+.set-map-row.selected {
+  background: var(--sel-inactive);
+}
+
+.set-map-list:focus .set-map-row.selected {
+  background: var(--sel);
+}
+
+.set-map-row.invalid {
+  color: var(--fg-error);
+}
+
+.set-map-row.unregistered,
+.set-map-sub {
+  color: var(--fg-secondary);
+}
+
+.set-map-sub {
+  padding: 6px 8px 2px;
+}
+
+.set-keymap {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+}
+
+.set-keymap-list {
+  flex: 1;
+  min-height: 0;
+  border: 1px solid var(--input-border);
+  border-radius: var(--radius-control);
+}
+
+.set-record {
+  padding: 6px 10px;
+  border: 1px solid var(--focus-ring);
+  border-radius: var(--radius-control);
+  color: var(--fg-muted);
+}
+
+.set-key-row {
+  gap: 6px;
+}
+
+.set-key-group {
+  font-weight: var(--font-weight-bold);
+}
+
+.set-key-row.set-key-row {
+  padding-left: 28px;
+}
+
+.set-key-icon {
+  width: 16px;
+}
+
+.set-keys {
+  display: flex;
+  gap: 4px;
+  margin-left: auto;
+}
+
+.set-keys kbd {
+  padding: 1px 6px;
+  border-radius: 3px;
+  background: var(--tag-label-bg);
+  color: var(--fg-muted);
+  font: inherit;
+}
+
+.set-key-changed {
+  color: var(--fg-link);
+}
+
+.set-shortcut {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.set-shortcut ul {
+  max-height: 120px;
+  margin: 6px 0 0;
+  padding-left: 40px;
+  overflow: auto;
+}
+
+.set-shortcut .set-record {
+  background: var(--input-bg);
+  color: var(--fg);
+  outline: none;
+}

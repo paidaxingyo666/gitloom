@@ -1,0 +1,340 @@
+.diff-tab,
+.diff-panel {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  outline: none;
+}
+.diff-panel {
+  background: var(--bg-editor);
+}
+.diff-empty {
+  height: 100%;
+}
+
+/* ── 工具栏 ── */
+.diff-toolbar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  min-width: 0;
+  height: 36px;
+  border-bottom: 1px solid var(--border);
+}
+.diff-toolbar-main {
+  flex: 0 1 auto;
+}
+.diff-gear {
+  flex: none;
+  margin-right: auto;
+}
+.diff-toolbar-right + .diff-gear {
+  margin-right: 8px;
+}
+.diff-toolbar-right {
+  flex: 0 1 auto;
+}
+.diff-toolbar-title {
+  flex: 1 1 0;
+  padding: 0 8px;
+  text-align: center;
+}
+.diff-status {
+  flex: none;
+  max-width: 45%;
+  padding: 0 12px 0 6px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.diff-select.select {
+  width: auto;
+  min-width: 0;
+  height: 24px;
+  border-color: transparent;
+  background: transparent;
+}
+.diff-select.select:hover {
+  background: var(--hover-icon-bg);
+}
+.diff-files {
+  height: 22px;
+  padding: 0 6px;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: none;
+  color: var(--fg-muted);
+  font: inherit;
+  white-space: nowrap;
+}
+.diff-files:hover {
+  color: var(--fg-link);
+}
+.diff-gear .toolbar {
+  padding: 0;
+  overflow: visible;
+}
+
+/* ── 内容 ── */
+.diff-file {
+  display: flex;
+  position: relative;
+  flex: 1 1 0;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+.diff-viewer {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+.diff-side,
+.diff-unified {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+.diff-side-body {
+  display: flex;
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 0;
+}
+.diff-side-body > .ged {
+  flex: 1 1 0;
+  width: 0;
+}
+.diff-unified-body {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 0;
+}
+.diff-center {
+  display: flex;
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 16px;
+  color: var(--fg-secondary);
+  text-align: center;
+  pointer-events: none;
+}
+.diff-center > * {
+  pointer-events: auto;
+}
+
+/* ── 标题 ── */
+.diff-titles {
+  display: flex;
+  flex: none;
+  min-height: 26px;
+  border-bottom: 1px solid var(--border);
+}
+.diff-titles-stacked {
+  flex-direction: column;
+}
+.diff-titles-gap {
+  flex: none;
+  width: 30px;
+}
+.diff-title {
+  display: flex;
+  flex: 1 1 0;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  min-height: 26px;
+  padding: 0 10px;
+}
+.diff-titles-stacked > .diff-title {
+  flex: none;
+}
+.diff-title-check,
+.diff-title-lock {
+  flex: none;
+}
+.diff-title-tags {
+  display: inline-flex;
+  flex: none;
+  gap: 6px;
+  margin-left: auto;
+}
+.diff-tag {
+  color: var(--fg-muted);
+  font-size: var(--font-size-small);
+}
+.diff-tag-crlf,
+.diff-tag-latin {
+  color: var(--fg-error);
+}
+.diff-tag-lf,
+.diff-tag-utf8 {
+  color: var(--fg-link);
+}
+.diff-tag-cr {
+  color: var(--ed-link-visited-fg);
+}
+.diff-one-note {
+  flex: none;
+  padding: 4px 12px;
+}
+.diff-one-note--added {
+  background: var(--diff-added-inline);
+}
+.diff-one-note--deleted {
+  background: var(--diff-deleted-inline);
+}
+
+/* ── 装订线 ── */
+.diff-g-barcell {
+  width: 3px;
+  height: 100%;
+  background: var(--diff-deleted-line);
+}
+
+/* ── 二进制与图片 ── */
+.diff-bin {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  min-height: 0;
+  outline: none;
+}
+.diff-bin-panes {
+  display: flex;
+  flex: 1 1 0;
+  min-height: 0;
+}
+.diff-bin-gap {
+  flex: none;
+  width: 1px;
+  background: var(--border);
+}
+.diff-bin-pane {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+.diff-bin-body {
+  display: flex;
+  flex: 1 1 0;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  padding: 16px;
+  overflow: auto;
+}
+.diff-bin-body img {
+  max-width: 100%;
+  max-height: 100%;
+  /* 棋盘格衬底，便于看出透明区域。 */
+  background: repeating-conic-gradient(var(--diff-separator-bg) 0 25%, transparent 0 50%) 0 0 / 16px 16px;
+  object-fit: contain;
+}
+.diff-bin-info {
+  flex: none;
+  min-height: 24px;
+  padding: 4px 12px;
+  text-align: center;
+  white-space: pre;
+}
+
+/* ── 边界提示 ── */
+.diff-hint {
+  position: fixed;
+  z-index: 10000;
+  max-width: 360px;
+  padding: 8px 12px;
+  border: 1px solid var(--tooltip-border);
+  border-radius: var(--radius-popup);
+  background: var(--tooltip-bg);
+  color: var(--tooltip-fg);
+  font-size: var(--font-size-small);
+  pointer-events: none;
+}
+
+/* ── All-in-One ── */
+.diff-combined {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 0;
+  padding: 10px;
+  overflow: auto;
+  overflow-anchor: none;
+  background: var(--bg-window);
+}
+.diff-block {
+  margin-bottom: 10px;
+}
+.diff-block-head {
+  display: flex;
+  position: sticky;
+  z-index: 5;
+  top: -10px;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 10px;
+  border: 1px solid var(--border-contrast);
+  border-radius: 12px 12px 0 0;
+  background: var(--bg-editor);
+  outline: none;
+}
+.diff-block-head--closed {
+  border-radius: 12px;
+}
+.diff-block-name {
+  flex: none;
+  max-width: 60%;
+  overflow: hidden;
+  font-weight: var(--font-weight-bold);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.diff-block-space {
+  flex: 1;
+}
+.diff-block-body {
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid var(--border-contrast);
+  border-top: 0;
+  border-radius: 0 0 12px 12px;
+  background: var(--bg-editor);
+}
+.diff-block-body .diff-file,
+.diff-block-body .diff-viewer,
+.diff-block-body .diff-side,
+.diff-block-body .diff-unified,
+.diff-block-body .diff-side-body,
+.diff-block-body .diff-unified-body {
+  flex: 0 0 auto;
+}
+.diff-block-body .diff-file {
+  min-height: 60px;
+}
+.diff-block--current > .diff-block-head,
+.diff-block--current > .diff-block-body {
+  border-color: var(--fg-disabled);
+}
+.diff-block--current:focus-within > .diff-block-head,
+.diff-block--current:focus-within > .diff-block-body {
+  border-color: var(--focus);
+}
+.diff-block-body .diff-bin {
+  height: 320px;
+}

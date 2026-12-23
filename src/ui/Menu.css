@@ -1,0 +1,110 @@
+.popup.menu {
+  min-width: 120px;
+  border-color: var(--menu-border);
+  background: var(--menu-bg);
+}
+
+.menu-list {
+  display: flex;
+  flex: 0 1 auto;
+  flex-direction: column;
+  min-height: 0;
+  padding: 6px 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.menu-item {
+  display: flex;
+  position: relative;
+  flex: none;
+  align-items: center;
+  min-height: 24px;
+  margin: 0 7px;
+  padding: 0 8px;
+  border-radius: 4px;
+  color: var(--fg);
+  white-space: nowrap;
+}
+
+.menu-item-active {
+  background: var(--menu-sel);
+  color: var(--menu-sel-fg);
+}
+
+.menu-item-disabled {
+  background: none;
+  color: var(--menu-fg-disabled);
+}
+
+.menu-icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  margin: 0 4px 0 -2px;
+  border-radius: 3px;
+}
+
+.menu-icon-checked {
+  background: var(--pressed-icon-bg);
+}
+
+.menu-text {
+  flex: 1 1 auto;
+  max-width: 480px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.menu-trailing,
+.menu-shortcut {
+  flex: none;
+  margin-left: 24px;
+  color: var(--fg-shortcut);
+}
+
+.menu-item-active .menu-trailing,
+.menu-item-active .menu-shortcut {
+  color: var(--fg-muted);
+}
+
+.menu-item-disabled .menu-trailing,
+.menu-item-disabled .menu-shortcut {
+  color: inherit;
+}
+
+.menu-chevron {
+  margin: 0 -4px 0 16px;
+}
+
+.menu-sep {
+  flex: none;
+  height: 1px;
+  margin: 4px 10px;
+  background: var(--menu-separator);
+}
+
+.menu-header {
+  flex: none;
+  margin: 0 10px;
+  padding: 4px 5px;
+  color: var(--popup-separator-fg);
+  font-size: var(--font-size-small);
+}
+
+.menu-header-line {
+  margin-top: 4px;
+  padding-top: 7px;
+  border-top: 1px solid var(--menu-separator);
+}
+
+.menu-loading {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 16px;
+  color: var(--fg-secondary);
+}

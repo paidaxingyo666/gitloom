@@ -1,0 +1,50 @@
+.sync-gap {
+  margin-top: 12px;
+}
+
+.sync-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sync-grow {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.sync-form {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 10px 12px;
+}
+
+.sync-message {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.sync-message p {
+  margin: 0 0 8px;
+  white-space: pre-line;
+}
+
+.sync-remember {
+  margin-top: 4px;
+}
+
+.sync-hint {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 16px;
+  color: var(--fg-secondary);
+  font-size: var(--font-size-small);
+}
+
+.sync-pull-remote {
+  flex: none;
+  min-width: 90px;
+}

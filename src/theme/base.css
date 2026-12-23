@@ -1,0 +1,173 @@
+/* 全局基础样式：排版、选择、滚动条。 */
+@import '@fontsource-variable/inter/wght.css';
+@import '@fontsource-variable/jetbrains-mono/wght.css';
+@import '@fontsource-variable/jetbrains-mono/wght-italic.css';
+@import './tokens.css';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  overflow: hidden;
+  overscroll-behavior: none;
+  background: var(--bg-window);
+  color: var(--fg);
+  font: 400 var(--font-size) / 1.3 var(--font-ui);
+  cursor: default;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-text-size-adjust: 100%;
+}
+
+:root[data-platform='macos'] body {
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+textarea,
+select {
+  margin: 0;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+}
+
+button {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: inherit;
+}
+
+:focus {
+  outline: none;
+}
+
+p,
+h1,
+h2,
+h3,
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+}
+
+b,
+strong {
+  font-weight: var(--font-weight-bold);
+}
+
+a {
+  color: var(--fg-link);
+}
+
+img,
+svg {
+  -webkit-user-drag: none;
+}
+
+input,
+textarea,
+[contenteditable='true'],
+.selectable {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+input,
+textarea,
+.selectable {
+  cursor: text;
+}
+
+::placeholder {
+  color: var(--input-placeholder);
+  opacity: 1;
+}
+
+::selection {
+  background: var(--ed-selection);
+}
+
+.icon {
+  vertical-align: middle;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-mono);
+}
+
+.secondary {
+  color: var(--fg-secondary);
+}
+
+.ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/*
+ * macOS 保留系统悬浮滚动条：一旦定制 ::-webkit-scrollbar，WKWebView 会改成常驻占位样式。
+ * Windows / Linux 按 IDEA 画 14px 常显滑块。
+ */
+:root:not([data-platform='macos']) ::-webkit-scrollbar {
+  width: var(--scrollbar-width);
+  height: var(--scrollbar-width);
+}
+
+:root:not([data-platform='macos']) ::-webkit-scrollbar-track,
+:root:not([data-platform='macos']) ::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+:root:not([data-platform='macos']) ::-webkit-scrollbar-thumb {
+  min-width: 32px;
+  min-height: 32px;
+  border: 3px solid transparent;
+  border-radius: 7px;
+  background: var(--scrollbar) padding-box;
+}
+
+:root:not([data-platform='macos']) ::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-hover) padding-box;
+}
+
+:root:not([data-platform='macos']) .cm-scroller::-webkit-scrollbar-thumb {
+  background: var(--ed-scrollbar) padding-box;
+}
+
+:root:not([data-platform='macos']) .cm-scroller::-webkit-scrollbar-thumb:hover {
+  background: var(--ed-scrollbar-hover) padding-box;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar,
+:root:not([data-platform='macos']) .no-scrollbar::-webkit-scrollbar {
+  display: none;
+}

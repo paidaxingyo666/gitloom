@@ -1,0 +1,248 @@
+.mrg-viewer {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+}
+.mrg-toolbar {
+  display: flex;
+  position: relative;
+  flex: none;
+  align-items: center;
+  border-bottom: 1px solid var(--border-contrast);
+}
+.mrg-toolbar > .toolbar {
+  flex: 1 1 auto;
+}
+.mrg-settings-anchor {
+  align-self: stretch;
+  width: 0;
+}
+.mrg-toolbar-label {
+  padding: 0 2px;
+  white-space: nowrap;
+}
+.mrg-policy {
+  max-width: 170px;
+}
+.mrg-status {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  padding: 0 12px 0 8px;
+  color: var(--fg-secondary);
+  white-space: nowrap;
+}
+.mrg-status-ok {
+  color: var(--merge-ok-fg);
+}
+
+.mrg-grid {
+  display: grid;
+  flex: 1 1 auto;
+  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-columns: minmax(0, var(--mrg-w0, 1fr)) auto minmax(0, var(--mrg-w1, 1fr)) auto minmax(0, var(--mrg-w2, 1fr));
+  min-height: 0;
+  background: var(--bg-editor);
+}
+.mrg-title {
+  display: flex;
+  grid-row: 1;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  height: 28px;
+  padding: 0 10px;
+  border-bottom: 1px solid var(--border-contrast);
+  background: var(--bg-panel);
+  white-space: nowrap;
+}
+.mrg-title > .link {
+  flex: none;
+  margin-left: auto;
+}
+.mrg-title-left {
+  grid-column: 1 / 3;
+}
+.mrg-title-base {
+  grid-column: 3 / 5;
+}
+.mrg-title-right {
+  grid-column: 5;
+}
+.mrg-pane {
+  display: flex;
+  position: relative;
+  grid-row: 2;
+  min-width: 0;
+  min-height: 0;
+}
+.mrg-pane > .ged {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.mrg-divider {
+  display: flex;
+  grid-row: 2;
+  min-height: 0;
+  cursor: ew-resize;
+  touch-action: none;
+}
+.mrg-done {
+  display: flex;
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  z-index: 5;
+  align-items: center;
+  gap: 8px;
+  width: -webkit-max-content;
+  width: max-content;
+  max-width: calc(100% - 24px);
+  padding: 8px 12px;
+  border: 1px solid var(--banner-ok-border);
+  border-radius: var(--radius-popup);
+  background: var(--banner-ok-bg);
+  box-shadow: var(--shadow-popup);
+  transform: translateX(-50%);
+}
+.mrg-done > .icon,
+.mrg-title > .icon {
+  flex: none;
+}
+
+.mrg-binary {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px;
+}
+.mrg-binary-sides {
+  display: flex;
+  gap: 12px;
+}
+.mrg-binary-side {
+  flex: 1 1 0;
+  min-width: 0;
+  border: 1px solid var(--border-contrast);
+  border-radius: var(--radius-control);
+}
+.mrg-binary-title {
+  display: flex;
+  gap: 8px;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--border-contrast);
+}
+.mrg-binary-title > .link {
+  flex: none;
+  margin-left: auto;
+}
+.mrg-binary-body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 90px;
+  padding: 10px;
+  color: var(--fg-secondary);
+}
+.mrg-binary-body > img {
+  max-width: 100%;
+  max-height: 240px;
+}
+
+.mrg-description {
+  flex: none;
+  min-height: 18px;
+  margin-bottom: 10px;
+  overflow-wrap: anywhere;
+}
+.mrg-message {
+  margin-top: 4px;
+  color: var(--fg-secondary);
+  white-space: pre-wrap;
+}
+.mrg-conflicts-body {
+  display: flex;
+  flex: 1 1 auto;
+  gap: 12px;
+  min-height: 0;
+  margin-bottom: 10px;
+}
+.mrg-table {
+  display: flex;
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--input-border);
+  border-radius: var(--radius-control);
+  background: var(--bg-editor);
+}
+.mrg-table > * {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.mrg-buttons {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: 8px;
+}
+.mrg-name {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+.mrg-name > .icon {
+  flex: none;
+}
+.mrg-arrow {
+  display: inline-flex;
+  flex: none;
+  width: 16px;
+}
+.mrg-file {
+  flex: none;
+  white-space: pre;
+}
+.mrg-file[data-conflict] {
+  color: var(--vcs-conflict);
+}
+.mrg-muted {
+  min-width: 0;
+  color: var(--fg-secondary);
+}
+
+.mrg-compare,
+.mrg-details {
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+.mrg-compare > *,
+.mrg-details > * {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.mrg-compare > .spinner {
+  flex: none;
+  margin: auto;
+}
+.mrg-center {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+}
+.mrg-commit {
+  flex: 1 1 auto;
+  padding: 8px 12px;
+  overflow: auto;
+}
+.mrg-commit > pre {
+  margin: 0 0 8px;
+  font-family: var(--font-ui);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}

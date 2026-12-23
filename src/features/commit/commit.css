@@ -1,0 +1,325 @@
+.cmt {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  --cmt-inset: 12px;
+}
+[data-compact='true'] .cmt {
+  --cmt-inset: 6px;
+}
+.cmt-split {
+  flex: 1 1 0;
+  min-height: 0;
+}
+.cmt-changes {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  min-height: 0;
+}
+.cmt-toolbar {
+  flex: none;
+  padding: 5px 7px;
+}
+.cmt-tree {
+  flex: 1 1 0;
+  min-height: 0;
+}
+
+/* 提交面板 */
+.cmt-panel {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  min-height: 120px;
+}
+.cmt-topline {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  min-height: 28px;
+  padding: 4px var(--cmt-inset) 0 calc(var(--cmt-inset) - 3px);
+}
+.cmt-amend {
+  flex: none;
+}
+.cmt-amend-link {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.cmt-amend-link .icon {
+  vertical-align: -4px;
+}
+.cmt-gap {
+  flex: 1;
+}
+.cmt-legend {
+  position: relative;
+  display: flex;
+  flex: 1 1 0;
+  justify-content: flex-end;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.cmt-legend-full,
+.cmt-legend-compact {
+  display: inline-flex;
+  flex: none;
+}
+.cmt-legend-full {
+  gap: 10px;
+}
+.cmt-legend-compact {
+  position: absolute;
+  right: 0;
+  gap: 6px;
+}
+.cmt-added {
+  color: var(--vcs-added);
+}
+.cmt-modified {
+  color: var(--vcs-modified);
+}
+.cmt-deleted {
+  color: var(--vcs-deleted);
+}
+.cmt-message {
+  display: flex;
+  flex: 1 1 0;
+  min-height: 48px;
+  margin: 6px var(--cmt-inset);
+  overflow: hidden;
+  background: var(--bg-editor);
+  border: 1px solid var(--input-border);
+  border-radius: var(--radius-control);
+}
+.cmt-message > .ged {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.cmt-message-focused {
+  border-color: var(--focus);
+  box-shadow: 0 0 0 1px var(--focus);
+}
+.cmt-status,
+.cmt-author {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  padding: 0 var(--cmt-inset) 4px;
+}
+.cmt-error {
+  color: var(--fg-error);
+}
+.cmt-failures {
+  flex: 0 1 auto;
+  min-height: 0;
+  max-height: 150px;
+  max-width: 400px;
+  padding: 0 var(--cmt-inset) 4px;
+  display: flex;
+  flex-direction: column;
+}
+.cmt-failures-head {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+}
+.cmt-failures-list {
+  overflow: auto;
+}
+.cmt-failure {
+  padding: 2px 0 4px 22px;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+.cmt-failure-file {
+  display: flex;
+  gap: 8px;
+  white-space: nowrap;
+}
+.cmt-buttons {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  padding: 3px var(--cmt-inset) 9px;
+}
+/* 宽度不足时第二个按钮折到隐藏的下一行，菜单里仍有同一动作。焦点环画在外侧，留出 3px。 */
+.cmt-buttons-main {
+  display: flex;
+  flex: 1 1 0;
+  flex-wrap: wrap;
+  gap: 8px;
+  height: calc(var(--control-height) + 6px);
+  margin: -3px;
+  padding: 3px;
+  overflow: hidden;
+}
+.cmt-banner {
+  position: relative;
+  flex: none;
+  flex-wrap: wrap;
+  padding-left: 36px;
+}
+.cmt-banner > .icon {
+  position: absolute;
+  left: 12px;
+}
+/* 放不下一行时按钮换到文字下面，避免长分支名被挤成一字一行。 */
+.cmt-banner > .banner-body {
+  flex-basis: 180px;
+}
+
+/* 弹窗 */
+.cmt-history {
+  max-width: 640px;
+}
+.cmt-history-title {
+  padding: 8px 12px 4px;
+  font-weight: var(--font-weight-bold);
+}
+.cmt-options {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 380px;
+  min-width: 300px;
+  padding: 10px 14px 12px;
+}
+.cmt-option-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.cmt-option-row > span:first-child {
+  flex: none;
+  min-width: 3.6em;
+}
+.cmt-author-popup > .cmt-option-row + .cmt-option-row {
+  margin-top: 8px;
+}
+.cmt-option-row > .field,
+.cmt-option-row > :last-child {
+  flex: 1;
+}
+.cmt-author-popup {
+  width: 500px;
+  padding: 10px 14px;
+}
+.cmt-complete {
+  margin: 0;
+  padding: 4px;
+  list-style: none;
+  max-width: 480px;
+}
+.cmt-complete li {
+  height: 24px;
+  padding: 0 8px;
+  overflow: hidden;
+  line-height: 24px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  border-radius: 4px;
+  cursor: default;
+}
+.cmt-complete li[aria-selected='true'] {
+  color: var(--menu-sel-fg);
+  background: var(--menu-sel);
+}
+
+/* 对话框 */
+.cmt-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.cmt-form > label {
+  display: grid;
+  grid-template-columns: 84px 1fr;
+  align-items: center;
+}
+.cmt-form > .cmt-form-top {
+  align-items: start;
+}
+.cmt-form > .cmt-form-top > span:first-child {
+  padding-top: 5px;
+}
+.cmt-choose-name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.cmt-choose-name > :first-child {
+  flex: 1;
+}
+.cmt-browse,
+.cmt-rollback {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  --tree-bg: var(--bg-dialog);
+}
+.cmt-rollback-tree {
+  flex: 1 1 0;
+  min-height: 0;
+  border-bottom: 1px solid var(--divider);
+}
+.cmt-rollback-bottom {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 16px;
+  padding: 8px 16px;
+}
+.cmt-rollback-bottom > :first-child {
+  flex: none;
+}
+.cmt-warn {
+  display: flex;
+  gap: 16px;
+}
+.cmt-warn p {
+  margin: 0 0 10px;
+}
+.cmt-file-list {
+  max-height: 160px;
+  margin-top: 8px;
+  overflow: auto;
+  overflow-wrap: anywhere;
+}
+.cmt-output {
+  height: 100%;
+  margin: 0;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* 就地提交单个块 */
+.cmt-hunk {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 400px;
+  padding: 10px 12px;
+}
+.cmt-hunk-row {
+  display: flex;
+  align-items: center;
+}
+.cmt-hunk-error {
+  max-height: 100px;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}

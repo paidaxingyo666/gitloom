@@ -1,0 +1,42 @@
+.gcm .cm-line {
+  padding: 0 6px;
+}
+.gcm .cm-content {
+  padding: 4px 0;
+}
+.gcm--grow {
+  height: auto;
+}
+.gcm--grow .cm-editor {
+  height: auto;
+}
+.gcm--grow .cm-scroller {
+  min-height: calc(var(--gcm-min) * var(--ged-lh) + 8px);
+  max-height: calc(var(--gcm-max) * var(--ged-lh) + 8px);
+}
+.gcm-problem {
+  text-decoration: underline wavy 1px;
+  text-underline-offset: 2px;
+  -webkit-text-decoration-skip: none;
+  text-decoration-skip-ink: none;
+}
+.gcm-problem--warning {
+  text-decoration-color: var(--ed-warning-effect);
+  background: var(--ed-warning-bg);
+}
+.gcm-problem--error {
+  text-decoration-color: var(--ed-error-effect);
+}
+.gcm-tip {
+  max-width: 384px;
+  padding: 8px 12px 9px;
+}
+.gcm-tip-text + .gcm-tip-text {
+  margin-top: 6px;
+}
+.gcm-tip-fixes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin-top: 6px;
+}

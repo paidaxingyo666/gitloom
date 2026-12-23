@@ -1,0 +1,44 @@
+.console {
+  display: flex;
+  height: 100%;
+  min-height: 0;
+}
+
+.console > .toolbar {
+  flex: none;
+  border-right: 1px solid var(--separator);
+}
+
+.console-main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.console-filter {
+  flex: none;
+  padding: 4px 8px;
+}
+
+.console-editor {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+.console .cm-line.console-command {
+  color: var(--fg-link);
+}
+
+.console .cm-line.console-stderr {
+  color: var(--fg-error);
+}
+
+.console-fold {
+  padding: 0 2px;
+  border-radius: 3px;
+  background: var(--ed-folded-bg);
+  color: var(--ed-folded-fg);
+  cursor: pointer;
+}

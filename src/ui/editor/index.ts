@@ -1,0 +1,18 @@
+export { CodeEditor, lineHeightOf, type CodeEditorHandle, type CodeEditorProps } from './CodeEditor';
+export { CommitMessageEditor, canReformat, commitProblemText, reformat, type CommitMessageEditorProps, type CommitMessageHandle } from './CommitMessageEditor';
+export { DiffDivider, type DiffDividerProps, type DividerChunk } from './DiffDivider';
+export type { LineStatusOptions, WordDiff } from './LineStatusPopup';
+export * from './commitRules';
+export { minimalChange, replaceLinesChange } from './edits';
+export { onGeometry, type GeometryEvent } from './events';
+export { FoldModel, computeFoldGroups, type FoldBlock, type FoldGroup } from './foldModel';
+export { collapsedFolds, hasFolds, revealLine, setAllFolds } from './folding';
+export { openGotoLine } from './gotoLine';
+export { type LineEdit, lineAt, lineAtY, lineBottom, lineCount, lineEdits, lineEnd, lineStart, lineTop, rangeY, updateRangeOnModification } from './lines';
+export { type LineStatusRange, type LineStatusType, lineStatusType } from './lineStatus';
+export { openFind, openReplace } from './search';
+export { SyncScroller, type SyncScrollOptions } from './syncScroll';
+export { type RangePair, alignmentSpacers, rangeFor, transferLine } from './syncScrollMath';
+export type * from './types';
+export type { ReadOnlyNotice } from './visuals';
+export { DIVIDER_WIDTH } from './waveStep';

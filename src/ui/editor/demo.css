@@ -1,0 +1,38 @@
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+.demo {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 6px;
+  box-sizing: border-box;
+  background: var(--bg-window);
+  color: var(--fg);
+  font: var(--font-size) var(--font-ui);
+}
+.demo-row {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  overflow: hidden;
+  border-radius: var(--radius-island);
+  background: var(--bg-editor);
+}
+.demo-row > .ged {
+  flex: 1 1 0;
+}
+.demo-commit {
+  height: 150px;
+  flex: none;
+}
+.demo-commit > .ged {
+  flex: 1;
+}
+.demo-commit > .ged + .ged {
+  border-left: 1px solid var(--border);
+}

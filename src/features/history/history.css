@@ -1,0 +1,164 @@
+/* ── 注解 ── */
+.ged .ann-gutter {
+  cursor: pointer;
+}
+.ged .ann-gutter .ged-cell {
+  justify-content: flex-start;
+  gap: 0;
+  padding-left: 8px;
+  color: var(--ed-annotation-fg);
+}
+.ged .ann-gutter .ged-cell.ann-cell--last {
+  color: var(--ed-annotation-last);
+  font-weight: 700;
+}
+.ged .ann-cell:hover {
+  text-decoration: underline;
+}
+.ann-card {
+  position: fixed;
+  z-index: 2147483000;
+  max-width: 560px;
+  max-height: 60vh;
+  overflow: auto;
+  padding: 8px 12px;
+  border: 1px solid var(--tooltip-border);
+  border-radius: var(--radius-popup);
+  background: var(--tooltip-bg);
+  color: var(--tooltip-fg);
+  box-shadow: var(--shadow-popup);
+  line-height: 18px;
+  overflow-wrap: anywhere;
+}
+.ann-card-message {
+  margin-top: 8px;
+  white-space: pre-wrap;
+}
+
+/* ── 文件标签 ── */
+.hist-tab {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.hist-file {
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+}
+.hist-file > .ged {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.hist-center {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.hist-image {
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.hist-image-info {
+  padding: 6px 12px;
+  text-align: right;
+}
+.hist-image-area {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: auto;
+  display: flex;
+  padding: 16px;
+}
+.hist-image-area img {
+  margin: auto;
+  max-width: 100%;
+  background: repeating-conic-gradient(var(--separator) 0 25%, transparent 0 50%) 0 0 / 16px 16px;
+}
+
+/* ── 文件窗口 ── */
+.files-view {
+  flex: 1 1 0;
+  min-height: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.files-tree {
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.files-tree[hidden] {
+  display: none;
+}
+
+.files-symlink {
+  position: relative;
+  flex: none;
+  display: inline-flex;
+  margin-right: 4px;
+}
+.files-symlink > .icon:last-child {
+  position: absolute;
+  inset: 0;
+}
+
+/* ── 文件历史 ── */
+.hist-toolbar {
+  flex: none;
+  height: 36px;
+  padding: 0 8px;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid var(--separator);
+}
+.hist-branch {
+  margin-right: 4px;
+  color: var(--fg);
+}
+.hist-spacer {
+  flex: 1;
+}
+.hist-error {
+  flex: none;
+  padding: 4px 12px;
+  color: var(--fg-error);
+}
+.hist-root {
+  display: block;
+  width: 4px;
+  height: 100%;
+  margin-left: 2px;
+}
+.hist-deleted {
+  color: var(--fg-muted);
+}
+.hist-mine:not([aria-selected='true']) {
+  background: var(--filehistory-branch-row);
+}
+
+/* ── 选中内容的历史 ── */
+.hist-message {
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.hist-message-title {
+  flex: none;
+  padding: 6px 12px 4px;
+  color: var(--fg-muted);
+}
+.hist-message-text {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: auto;
+  padding: 0 12px 8px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

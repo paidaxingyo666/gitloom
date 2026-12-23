@@ -1,0 +1,375 @@
+/* Merge / Rebase 对话框：输入框首尾相接，像一整行命令 */
+.rewrite-cmd {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 4px 4px 0;
+}
+
+.rewrite-cmd-line {
+  display: flex;
+  height: 28px;
+}
+
+.rewrite-cmd-line > * {
+  height: 28px;
+  border-radius: 0;
+}
+
+.rewrite-cmd-line > * + * {
+  margin-left: -1px;
+}
+
+.rewrite-cmd-line > :first-child {
+  border-top-left-radius: var(--radius-control);
+  border-bottom-left-radius: var(--radius-control);
+}
+
+.rewrite-cmd-line > :last-child {
+  border-top-right-radius: var(--radius-control);
+  border-bottom-right-radius: var(--radius-control);
+}
+
+/* 焦点环与错误环盖在相邻控件之上 */
+.rewrite-cmd-line > .field-focused,
+.rewrite-cmd-line > .field-error,
+.rewrite-cmd-line > :focus {
+  z-index: 1;
+}
+
+.rewrite-cmd-line > .field-disabled {
+  z-index: 0;
+}
+
+.rewrite-cmd-label {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 4px;
+  padding: 0 8px;
+  border: 1px solid var(--input-border);
+  background: var(--input-bg);
+  white-space: nowrap;
+}
+
+.rewrite-cmd-repo {
+  flex: none;
+  min-width: 135px;
+}
+
+.rewrite-cmd-message {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.rewrite-cmd-message .field-input {
+  min-height: 75px;
+}
+
+.rewrite-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.rewrite-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 22px;
+  padding: 0 4px 0 8px;
+  border-radius: var(--radius-control);
+  background: var(--badge-bg);
+  color: var(--fg);
+  font-size: var(--font-size-small);
+}
+
+.rewrite-help {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 12px;
+}
+
+.rewrite-onto {
+  max-width: 100%;
+}
+
+/* 消息对话框 */
+.rewrite-message {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+}
+
+.rewrite-message-editor {
+  flex: 1 1 auto;
+  min-height: 0;
+  border: 1px solid var(--input-border);
+  border-radius: var(--radius-control);
+  overflow: hidden;
+}
+
+.rewrite-message-editor:focus-within {
+  border-color: var(--input-border-focus);
+  box-shadow: 0 0 0 var(--focus-width) var(--focus);
+}
+
+/* 重置 */
+.rewrite-reset-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 4px;
+}
+
+.rewrite-reset-target {
+  overflow-wrap: anywhere;
+}
+
+.rewrite-reset-text,
+.rewrite-reset .toggle-comment {
+  white-space: pre-line;
+}
+
+.rewrite-form {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  align-items: center;
+  gap: 8px 12px;
+}
+
+.rewrite-reset-to {
+  display: flex;
+  gap: 8px;
+}
+
+.rewrite-reset-to .field {
+  flex: 1 1 auto;
+}
+
+.rewrite-reset-ok {
+  color: var(--fg-muted);
+}
+
+/* 交互式变基 */
+.rewrite-interactive .dlg-content {
+  flex-direction: row;
+}
+
+.rewrite-interactive .dlg-content > * {
+  flex: 1 1 auto;
+}
+
+.rewrite-todo-pane {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  height: 100%;
+}
+
+.rewrite-todo-bar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  /* 窄窗口里换行，按钮与 Reset 不被裁掉。 */
+  flex-wrap: wrap;
+  gap: 6px;
+  min-height: 40px;
+  padding: 5px 10px 5px 6px;
+  border-bottom: 1px solid var(--border-contrast);
+}
+
+.rewrite-todo-bar .toolbar {
+  flex: none;
+}
+
+.rewrite-bar-sep {
+  width: 1px;
+  height: 20px;
+  background: var(--separator);
+}
+
+.rewrite-bar-gap {
+  flex: 1 1 0;
+}
+
+.rewrite-todo {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  outline: none;
+  cursor: default;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.rewrite-todo-scroll {
+  height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.rewrite-todo-space {
+  position: relative;
+}
+
+.rewrite-row {
+  display: flex;
+  position: absolute;
+  right: 0;
+  left: 0;
+  align-items: center;
+  padding-right: 8px;
+}
+
+.rewrite-row:hover {
+  background: var(--hover-bg);
+}
+
+.rewrite-row-selected {
+  background: var(--sel-bg-inactive);
+}
+
+.rewrite-todo:focus-within .rewrite-row-selected {
+  background: var(--sel-bg);
+  color: var(--sel-fg);
+}
+
+.rewrite-todo:focus .rewrite-row-lead:not(.rewrite-row-selected) {
+  box-shadow: inset 0 0 0 1px var(--focus);
+}
+
+.rewrite-graph {
+  position: relative;
+  flex: none;
+  align-self: stretch;
+  width: 28px;
+}
+
+.rewrite-graph svg,
+.rewrite-child-edge {
+  display: block;
+}
+
+.rewrite-graph-line line {
+  stroke: var(--rebase-graph);
+  stroke-width: 1.5px;
+}
+
+.rewrite-graph-node {
+  fill: var(--rebase-graph);
+}
+
+.rewrite-graph-gap {
+  fill: var(--bg-dialog);
+}
+
+.rewrite-row:hover .rewrite-graph-gap {
+  fill: var(--bg-dialog);
+}
+
+.rewrite-row-selected .rewrite-graph-gap {
+  fill: var(--sel-bg-inactive);
+}
+
+.rewrite-todo:focus-within .rewrite-row-selected .rewrite-graph-gap {
+  fill: var(--sel-bg);
+}
+
+.rewrite-graph-pause {
+  position: absolute;
+  left: 4px;
+}
+
+.rewrite-child-edge {
+  flex: none;
+  align-self: stretch;
+}
+
+.rewrite-subject {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rewrite-subject-reword {
+  color: var(--link);
+}
+
+.rewrite-subject-drop {
+  color: var(--fg-muted);
+  text-decoration: line-through;
+}
+
+.rewrite-drop-line {
+  position: absolute;
+  right: 0;
+  left: 0;
+  height: 2px;
+  margin-top: -1px;
+  background: var(--drop-border);
+  pointer-events: none;
+}
+
+.rewrite-reword {
+  display: flex;
+  position: relative;
+  flex: 1 1 auto;
+  flex-direction: column;
+  align-self: stretch;
+  min-width: 0;
+  padding: 3px 0 0;
+  color: var(--fg);
+  cursor: auto;
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+.rewrite-reword-editor {
+  flex: 1 1 auto;
+  min-height: 0;
+  border: 1px solid var(--input-border);
+  border-radius: var(--radius-control);
+  overflow: hidden;
+}
+
+.rewrite-reword-editor:focus-within {
+  border-color: var(--focus);
+}
+
+.rewrite-reword-hint {
+  flex: none;
+  height: 20px;
+  padding: 2px 2px 0;
+  color: var(--fg-muted);
+  font-size: var(--font-size-small);
+  line-height: 16px;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.rewrite-reword-grip {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 5px;
+  cursor: ns-resize;
+  touch-action: none;
+}
+
+/* 弹窗较宽时文字列有上限，参数列仍须贴右对齐 */
+.rewrite-options .plist-trailing {
+  margin-left: auto;
+  padding-left: 16px;
+  font-family: var(--font-mono);
+  font-size: var(--font-size-mono);
+}

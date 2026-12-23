@@ -1,0 +1,218 @@
+.btn {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 72px;
+  height: var(--control-height);
+  padding: 0 14px;
+  border: 1px solid var(--btn-border);
+  border-radius: var(--radius-control);
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  white-space: nowrap;
+}
+
+.btn:active:not([aria-disabled]) {
+  background: var(--hover-icon-bg);
+}
+
+.btn-primary,
+.btn-danger,
+.btn-success {
+  border-color: var(--btn-primary-border);
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-fg);
+}
+
+.btn-danger {
+  border-color: var(--run-red);
+  background: var(--run-red);
+}
+
+.btn-success {
+  border-color: var(--run-green);
+  background: var(--run-green);
+}
+
+.btn-primary:active:not([aria-disabled]),
+.btn-danger:active:not([aria-disabled]),
+.btn-success:active:not([aria-disabled]) {
+  background: var(--btn-primary-bg);
+  filter: brightness(0.92);
+}
+
+.btn-danger:active:not([aria-disabled]) {
+  background: var(--run-red);
+}
+
+.btn-success:active:not([aria-disabled]) {
+  background: var(--run-green);
+}
+
+.btn:focus {
+  border-color: var(--btn-focus-inner);
+  box-shadow: 0 0 0 var(--focus-width) var(--focus);
+}
+
+.btn[aria-disabled='true'] {
+  border-color: var(--btn-disabled-border);
+  background: transparent;
+  color: var(--btn-fg-disabled);
+}
+
+.btn.btn-link {
+  min-width: 0;
+  padding: 0 4px;
+  border-color: transparent;
+  background: none;
+  color: var(--fg-link);
+  cursor: pointer;
+}
+
+.btn.btn-link[aria-disabled='true'] {
+  color: var(--fg-disabled);
+  cursor: default;
+}
+
+/* 分裂按钮 */
+.split {
+  display: inline-flex;
+  flex: none;
+  position: relative;
+}
+
+.split .btn {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+  border-right: 0;
+}
+
+.split-arrow {
+  position: relative;
+  width: 24px;
+  border: 1px solid var(--btn-border);
+  border-left: 0;
+  border-radius: 0 var(--radius-control) var(--radius-control) 0;
+  background: var(--btn-bg);
+}
+
+.split-arrow::before {
+  content: '';
+  position: absolute;
+  top: 5px;
+  bottom: 5px;
+  left: 0;
+  width: 1px;
+  background: var(--btn-border);
+}
+
+.split-primary .split-arrow {
+  border-color: var(--btn-primary-border);
+  background: var(--btn-primary-bg);
+}
+
+.split-primary .split-arrow::before {
+  background: var(--btn-primary-split);
+}
+
+.split-primary:not(.split-disabled) .split-arrow .icon {
+  filter: brightness(0) invert(1);
+}
+
+.split-disabled .split-arrow {
+  border-color: var(--btn-disabled-border);
+  background: transparent;
+}
+
+.split-disabled .split-arrow::before {
+  background: var(--btn-disabled-border);
+}
+
+.split:focus-within {
+  border-radius: var(--radius-control);
+  box-shadow: 0 0 0 var(--focus-width) var(--focus);
+}
+
+.split .btn:focus {
+  box-shadow: none;
+}
+
+.split:focus-within .btn,
+.split:focus-within .split-arrow {
+  border-color: var(--btn-focus-inner);
+}
+
+/* 图标按钮 */
+.iconbtn {
+  display: inline-flex;
+  position: relative;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: var(--radius-control);
+  color: var(--fg);
+}
+
+.iconbtn-large {
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-toolbar-button);
+}
+
+.iconbtn-inline {
+  width: 18px;
+  height: 18px;
+  border-radius: 3px;
+}
+
+.iconbtn-text {
+  width: auto;
+  gap: 4px;
+  padding: 0 6px;
+}
+
+.iconbtn-label {
+  white-space: nowrap;
+}
+
+.iconbtn:hover:not([aria-disabled]) {
+  background: var(--hover-icon-bg);
+}
+
+.iconbtn:active:not([aria-disabled]),
+.iconbtn[aria-pressed='true'],
+.iconbtn-active {
+  background: var(--pressed-icon-bg);
+}
+
+.iconbtn[aria-disabled='true'] {
+  color: var(--fg-disabled);
+}
+
+.iconbtn:focus-visible {
+  box-shadow: inset 0 0 0 1px var(--action-focus);
+}
+
+/* IDEA 用右下角小三角标记会弹出菜单的图标按钮。 */
+.iconbtn-corner {
+  position: absolute;
+  right: 2px;
+  bottom: 2px;
+  width: 0;
+  height: 0;
+  border: 2px solid transparent;
+  border-right-color: var(--combo-arrow);
+  border-bottom-color: var(--combo-arrow);
+}
+
+.iconbtn[aria-disabled='true'] .iconbtn-corner {
+  opacity: 0.4;
+}
+
+.iconbtn-text .iconbtn-corner {
+  display: none;
+}

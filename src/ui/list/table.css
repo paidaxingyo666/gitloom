@@ -1,0 +1,110 @@
+.vt {
+  display: flex;
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+}
+.vt-row,
+.vt-handles,
+.vt-header {
+  position: relative;
+  display: flex;
+  box-sizing: border-box;
+  height: 100%;
+  padding: 0 var(--vl-inset);
+}
+.vt-full {
+  align-items: center;
+}
+.vt-cell {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  height: 100%;
+  min-width: 0;
+  padding: 0 8px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.vt-right {
+  justify-content: flex-end;
+}
+.vt-header {
+  align-items: stretch;
+  background: var(--bg-island);
+  box-shadow: inset 0 -1px 0 var(--border);
+}
+.vt-head {
+  position: relative;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-width: 0;
+  padding: 0 8px;
+  color: var(--fg);
+}
+.vt-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.vt-handles {
+  height: 0;
+  pointer-events: none;
+}
+.vt-strip {
+  position: relative;
+  height: 0;
+}
+/* 顶部细条：按住拖动可调换列次序 */
+.vt-strip.vt-movable::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 5px;
+  pointer-events: auto;
+}
+.vt-grip {
+  position: absolute;
+  top: 0;
+  right: -3px;
+  width: 6px;
+  height: 100%;
+  cursor: col-resize;
+  pointer-events: auto;
+  z-index: 1;
+}
+.vt-strip .vt-grip {
+  height: var(--vt-h);
+}
+.vt-head .vt-grip::after {
+  content: '';
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 2px;
+  width: 1px;
+  background: var(--border);
+}
+.vt-drop-before::after,
+.vt-drop-after::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -1px;
+  width: 2px;
+  height: 100%;
+  min-height: 24px;
+  background: var(--focus);
+  z-index: 2;
+}
+.vt-drop-after::after {
+  left: auto;
+  right: -1px;
+}
+.vt-resizing,
+.vt-resizing * {
+  cursor: col-resize !important;
+}

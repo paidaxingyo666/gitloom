@@ -1,0 +1,33 @@
+.link {
+  display: inline;
+  color: var(--fg-link);
+  cursor: pointer;
+  text-align: inherit;
+  text-decoration: none;
+  border-radius: 2px;
+}
+
+.link:hover:not([aria-disabled]) {
+  text-decoration: underline;
+}
+
+.link:focus-visible {
+  box-shadow: 0 0 0 2px var(--focus);
+}
+
+.link[aria-disabled='true'] {
+  color: var(--fg-disabled);
+  cursor: default;
+}
+
+.link > .icon {
+  margin-top: -2px;
+}
+
+.link-dropdown {
+  white-space: nowrap;
+}
+
+.link-dropdown:hover:not([aria-disabled]) {
+  text-decoration: none;
+}

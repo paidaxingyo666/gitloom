@@ -1,0 +1,11 @@
+node_modules/
+dist/
+target/
+gen/
+.DS_Store
+*.log
+test-results/
+playwright-report/
+release/
+.claude/
+.env*

@@ -1,0 +1,33 @@
+[workspace]
+resolver = "3"
+members = ["crates/gitcore", "crates/devserver", "src-tauri"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.93"
+
+[workspace.dependencies]
+gitcore = { path = "crates/gitcore" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["full"] }
+tokio-util = { version = "0.7", features = ["rt"] }
+anyhow = "1"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 4
+strip = true
+
+# 过程宏动态库被 strip 后在新版 macOS 上无法加载。
+[profile.release.build-override]
+strip = false
+
+[profile.dev]
+debug = 1
+
+[profile.dev.package."*"]
+opt-level = 2
+debug = false

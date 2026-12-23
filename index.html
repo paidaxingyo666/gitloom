@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GitLoom</title>
+    <style>
+      /* 样式加载前的底色，与 tokens.css 的 --bg-window 一致，避免启动闪白 */
+      html { background: #26282c; }
+      @media (prefers-color-scheme: light) { html { background: #e9eaee; } }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

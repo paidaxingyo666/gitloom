@@ -1,0 +1,137 @@
+.vl-content.tr {
+  padding: 0 calc(var(--vl-inset) + 4px) 0 calc(var(--vl-inset) + 2px);
+}
+.tr-arrow {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 100%;
+}
+.tr-leaf {
+  pointer-events: none;
+}
+/* 图标画布 24px，可见方框 16px */
+.tr-check {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  height: 100%;
+  width: 20px;
+  margin-right: 2px;
+}
+.tr-check > .icon {
+  margin-left: -3px;
+}
+.tr-icon {
+  margin-right: 4px;
+}
+.tr-text {
+  flex: 0 0 auto;
+  white-space: pre;
+}
+.tr-text > .link {
+  vertical-align: baseline;
+}
+.tr-bold {
+  font-weight: var(--font-weight-bold);
+}
+.tr-italic {
+  font-style: italic;
+}
+/* 固定在可视区右端，盖住下面的长文本，因此底色须与所在行一致。对话框等底色不同的容器可设置 --tree-bg。 */
+.tr-end {
+  --tr-tint: transparent;
+  position: -webkit-sticky;
+  position: sticky;
+  right: var(--vl-inset);
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 2px;
+  height: 100%;
+  margin-left: auto;
+  padding: 0 2px 0 8px;
+  border-radius: 0 4px 4px 0;
+  background: linear-gradient(var(--tr-tint), var(--tr-tint)), var(--tree-bg, var(--bg-island));
+}
+/* 横向滚动时遮住选中块右侧留白里露出的文字。 */
+.tr-end::after {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 100%;
+  width: var(--vl-inset);
+  background: var(--tree-bg, var(--bg-island));
+  content: '';
+}
+.vl-row:hover .tr-end {
+  --tr-tint: var(--hover-bg);
+}
+.vl-row.vl-selected .tr-end {
+  --tr-tint: var(--sel-bg-inactive);
+}
+.vl:focus-within .vl-row.vl-selected .tr-end,
+.vl[data-active] .vl-row.vl-selected .tr-end {
+  --tr-tint: var(--sel-bg);
+}
+.tr-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: var(--radius-control);
+  cursor: default;
+}
+.tr-action:hover {
+  background: var(--hover-icon-bg);
+}
+.tr-action:active {
+  background: var(--pressed-icon-bg);
+}
+.tr-action-text {
+  width: auto;
+  padding: 0 2px;
+}
+.tr-action-text:hover,
+.tr-action-text:active {
+  background: none;
+}
+.tr-hover {
+  visibility: hidden;
+}
+.vl-row:hover .tr-hover,
+.vl:focus-within .vl-row.vl-lead.vl-selected .tr-hover {
+  visibility: visible;
+}
+.vl-row.tr-drop::before {
+  background: var(--drop-row);
+  box-shadow: inset 0 0 0 1px var(--drop-border);
+}
+[data-drop-over] {
+  box-shadow: inset 0 0 0 1px var(--drop-border);
+}
+
+.dnd-ghost {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 10000;
+  padding: 3px 8px;
+  color: var(--fg);
+  background: var(--bg-popup);
+  border: 1px solid var(--border-popup);
+  border-radius: var(--radius-control);
+  box-shadow: var(--shadow-popup);
+  font-size: var(--font-size);
+  pointer-events: none;
+}
+.dnd-denied {
+  opacity: 0.6;
+}
+.dnd-active,
+.dnd-active * {
+  cursor: grabbing !important;
+}

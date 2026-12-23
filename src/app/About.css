@@ -1,0 +1,23 @@
+.about {
+  display: flex;
+  gap: 20px;
+  padding: 8px 4px;
+}
+
+.about-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.about-name {
+  font-size: calc(var(--font-size) + 5px);
+  font-weight: var(--font-weight-bold);
+}
+
+.about-notice {
+  font-size: var(--font-size-small);
+}

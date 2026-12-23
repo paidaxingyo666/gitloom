@@ -1,0 +1,138 @@
+.push-dialog .dlg-content {
+  --tree-bg: var(--bg-dialog);
+}
+
+.push-body,
+.push-left,
+.push-changes {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+}
+
+.push-left > .push-tree {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding-top: 6px;
+}
+
+.push-edit-all {
+  display: flex;
+  flex: none;
+  justify-content: flex-end;
+  padding: 6px 12px;
+}
+
+.push-repo,
+.push-editor,
+.push-upstream,
+.push-options {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.push-repo {
+  flex: 0 1 auto;
+  gap: 6px;
+  min-width: 0;
+}
+
+.push-off {
+  opacity: 0.55;
+}
+
+.push-name {
+  flex: 0 1 120px;
+  width: 120px;
+}
+
+/* 空间不足时先压缩仓库名，再压缩输入框，“设为上游”始终可见 */
+.push-editing .push-name {
+  width: auto;
+}
+
+/* 分支名过长时先压缩来源，保证目标始终可点 */
+.push-source {
+  flex: 0 2 auto;
+  min-width: 24px;
+}
+
+.push-target {
+  flex: 0 1 auto;
+  min-width: 24px;
+}
+
+.push-sep {
+  color: var(--fg-muted);
+}
+
+.push-error {
+  color: var(--fg-error);
+}
+
+.push-editor {
+  flex: 0 1 auto;
+  gap: 10px;
+  min-width: 0;
+}
+
+.push-editor .field {
+  flex: 0 1 200px;
+  min-width: 90px;
+  height: 22px;
+}
+
+.push-tip {
+  max-width: 480px;
+  white-space: pre-wrap;
+}
+
+.push-tip-message {
+  margin: 8px 0;
+}
+
+.push-tip-hint {
+  color: var(--tooltip-info);
+  font-style: italic;
+}
+
+.push-toolbar {
+  flex: none;
+  padding: 4px 6px;
+}
+
+.push-files {
+  display: flex;
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.push-files > :first-child {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.push-loading {
+  position: absolute;
+  top: 8px;
+  right: 12px;
+}
+
+.push-options {
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* 文字较长，独占一行 */
+.push-preview {
+  flex: 1 0 100%;
+}
+
+.push-hooks {
+  margin-left: 10px;
+}

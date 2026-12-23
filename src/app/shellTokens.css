@@ -1,0 +1,138 @@
+/*
+ * 外壳专用令牌：关闭按钮悬停色取 Windows 系统标题栏的红色；
+ * 项目颜色（规格 09 §4.2）：头像渐变与主工具栏区分色，用 data-project-color="0..8" 取值。
+ * 它们只属于外壳，因此与 tokens.css 分开存放；其他样式仍只能引用变量。
+ */
+:root {
+  --window-close-hover: #c42b1c;
+}
+
+[data-project-color='0'] {
+  --avatar-start: #e08855;
+  --avatar-end: #e9806f;
+}
+
+[data-project-color='1'] {
+  --avatar-start: #b08b14;
+  --avatar-end: #bb7f19;
+}
+
+[data-project-color='2'] {
+  --avatar-start: #a1a359;
+  --avatar-end: #87aa59;
+}
+
+[data-project-color='3'] {
+  --avatar-start: #3b92b8;
+  --avatar-end: #6183ec;
+}
+
+[data-project-color='4'] {
+  --avatar-start: #3574f0;
+  --avatar-end: #7a64f0;
+}
+
+[data-project-color='5'] {
+  --avatar-start: #c84d8f;
+  --avatar-end: #a956cf;
+}
+
+[data-project-color='6'] {
+  --avatar-start: #955ae0;
+  --avatar-end: #a84de0;
+}
+
+[data-project-color='7'] {
+  --avatar-start: #24a394;
+  --avatar-end: #279ccd;
+}
+
+[data-project-color='8'] {
+  --avatar-start: #5fad65;
+  --avatar-end: #3d968b;
+}
+
+:root[data-theme='dark'] [data-project-color='0'] {
+  --project-mid: #5c4331;
+}
+
+:root[data-theme='dark'] [data-project-color='1'] {
+  --project-mid: #554225;
+}
+
+:root[data-theme='dark'] [data-project-color='2'] {
+  --project-mid: #404b2e;
+}
+
+:root[data-theme='dark'] [data-project-color='3'] {
+  --project-mid: #314f59;
+}
+
+:root[data-theme='dark'] [data-project-color='4'] {
+  --project-mid: #364268;
+}
+
+:root[data-theme='dark'] [data-project-color='5'] {
+  --project-mid: #583559;
+}
+
+:root[data-theme='dark'] [data-project-color='6'] {
+  --project-mid: #493965;
+}
+
+:root[data-theme='dark'] [data-project-color='7'] {
+  --project-mid: #305152;
+}
+
+:root[data-theme='dark'] [data-project-color='8'] {
+  --project-mid: #334d37;
+}
+
+:root[data-theme='light'] [data-project-color='0'] {
+  --project-mid: #f4d9d0;
+}
+
+:root[data-theme='light'] [data-project-color='1'] {
+  --project-mid: #f3e6c0;
+}
+
+:root[data-theme='light'] [data-project-color='2'] {
+  --project-mid: #e3f0ce;
+}
+
+:root[data-theme='light'] [data-project-color='3'] {
+  --project-mid: #cfe4f5;
+}
+
+:root[data-theme='light'] [data-project-color='4'] {
+  --project-mid: #d7d5f9;
+}
+
+:root[data-theme='light'] [data-project-color='5'] {
+  --project-mid: #ebd6f3;
+}
+
+:root[data-theme='light'] [data-project-color='6'] {
+  --project-mid: #e4d6f3;
+}
+
+:root[data-theme='light'] [data-project-color='7'] {
+  --project-mid: #d2efe9;
+}
+
+:root[data-theme='light'] [data-project-color='8'] {
+  --project-mid: #d2ecd7;
+}
+
+.avatar {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(to top right, var(--avatar-end), var(--avatar-start));
+  /* 头像文字恒为白色，与主按钮前景相同。 */
+  color: var(--btn-primary-fg);
+  font-family: var(--font-mono);
+  font-weight: 600;
+  line-height: 1;
+}

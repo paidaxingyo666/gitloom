@@ -1,0 +1,244 @@
+.welcome {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--welcome-bg);
+}
+
+.welcome-title {
+  background: var(--welcome-side-bg);
+  border-bottom: 1px solid var(--welcome-sep);
+}
+
+.welcome-title-text {
+  position: absolute;
+  right: 160px;
+  left: 160px;
+  color: var(--fg-muted);
+  text-align: center;
+  pointer-events: none;
+}
+
+.welcome-title .winctl {
+  margin-left: auto;
+}
+
+.welcome-body {
+  display: flex;
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+.welcome-side {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  width: 224px;
+  border-right: 1px solid var(--welcome-sep);
+  background: var(--welcome-side-bg);
+}
+
+.welcome-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 20px 16px 16px;
+}
+
+.welcome-name {
+  font-weight: var(--font-weight-bold);
+}
+
+.welcome-tabs {
+  display: flex;
+  flex-direction: column;
+  padding: 0 8px;
+}
+
+.welcome-tab {
+  height: 32px;
+  padding: 0 12px;
+  border-radius: var(--radius-control);
+  text-align: left;
+}
+
+.welcome-tab:hover {
+  background: var(--welcome-row-hover);
+}
+
+.welcome-tab.selected {
+  background: var(--sel-inactive);
+}
+
+.welcome-tab:focus-visible {
+  background: var(--sel);
+}
+
+.welcome-corner {
+  display: flex;
+  gap: 4px;
+  padding: 14px 15px;
+}
+
+.welcome-main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.welcome-bar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 13px;
+  border-bottom: 1px solid var(--welcome-sep);
+}
+
+.welcome-list {
+  flex: 1;
+  min-height: 0;
+}
+
+/* 项目行用浅色选中底，文字颜色不变。 */
+.welcome-list {
+  --sel-bg: var(--welcome-row-sel);
+  --hover-bg: var(--welcome-row-hover);
+}
+
+.welcome-row {
+  gap: 10px;
+}
+
+.welcome-clone {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 14px;
+  flex: none;
+  height: 60px;
+  border-bottom: 1px solid var(--welcome-sep);
+}
+
+.welcome-row-text {
+  flex: 1;
+  min-width: 0;
+  line-height: 1.35;
+}
+
+.welcome-path,
+.welcome-branch {
+  color: var(--fg-secondary);
+  font-size: var(--font-size-small);
+}
+
+.welcome-branch {
+  flex: 0 1 auto;
+  max-width: 200px;
+}
+
+.welcome-row.missing {
+  color: var(--fg-disabled);
+}
+
+.welcome-row.missing .avatar {
+  opacity: 0.4;
+}
+
+.welcome-row-button {
+  flex: none;
+  visibility: hidden;
+}
+
+.welcome-row:hover .welcome-row-button,
+.welcome-row.missing .welcome-row-button {
+  visibility: visible;
+}
+
+.welcome-failed {
+  display: -webkit-box;
+  overflow: hidden;
+  color: var(--fg-error);
+  font-size: var(--font-size-small);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.welcome-drop {
+  display: flex;
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--drop-border);
+  background: var(--drop-row);
+  font-size: calc(var(--font-size) + 4px);
+  pointer-events: none;
+}
+
+.welcome-empty {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 105px;
+  color: var(--fg-muted);
+  line-height: 1.6;
+}
+
+.welcome-empty h1 {
+  margin-bottom: 21px;
+  color: var(--fg);
+  font-size: calc(var(--font-size) + 13px);
+  font-weight: var(--font-weight-bold);
+}
+
+.welcome-big {
+  display: flex;
+  gap: 30px;
+  margin-top: 40px;
+}
+
+.welcome-big button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: 110px;
+}
+
+.welcome-big-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 8px;
+  background: var(--welcome-row-sel);
+}
+
+.welcome-big button:hover .welcome-big-icon {
+  box-shadow: inset 0 0 0 1px var(--focus-ring);
+}
+
+.welcome-big button:focus-visible .welcome-big-icon {
+  box-shadow: 0 0 0 var(--focus-width) var(--focus);
+}
+
+.welcome-customize {
+  display: grid;
+  grid-template-columns: auto auto;
+  align-items: center;
+  justify-content: start;
+  gap: 12px;
+  padding: 20px 28px;
+}
+
+.welcome-customize h2 {
+  grid-column: 1 / 3;
+  font-size: calc(var(--font-size) + 3px);
+  font-weight: var(--font-weight-bold);
+}

@@ -1,0 +1,96 @@
+.splitter {
+  display: flex;
+  flex: 1 1 auto;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+}
+
+.splitter-vertical {
+  flex-direction: column;
+}
+
+.split-pane {
+  display: flex;
+  position: relative;
+  flex: 1 1 0;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.split-pane.split-hidden {
+  display: none;
+}
+
+.split-bar {
+  position: relative;
+  z-index: 2;
+  flex: none;
+  touch-action: none;
+}
+
+.splitter-horizontal > .split-bar {
+  width: 0;
+  cursor: ew-resize;
+}
+
+.splitter-vertical > .split-bar {
+  height: 0;
+  cursor: ns-resize;
+}
+
+.split-bar-line {
+  background: var(--divider);
+}
+
+.splitter-horizontal > .split-bar-line {
+  width: 1px;
+}
+
+.splitter-vertical > .split-bar-line {
+  height: 1px;
+}
+
+.splitter-horizontal > .split-bar-gap {
+  width: var(--gap-island);
+}
+
+.splitter-vertical > .split-bar-gap {
+  height: var(--gap-island);
+}
+
+/* 可拖区域比可见的线宽。 */
+.split-bar::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.splitter-horizontal > .split-bar::after {
+  right: -4px;
+  left: -4px;
+}
+
+.splitter-vertical > .split-bar::after {
+  top: -4px;
+  bottom: -4px;
+}
+
+.splitter-horizontal > .split-bar-gap::after,
+.splitter-vertical > .split-bar-gap::after {
+  inset: 0;
+}
+
+/* 拖动时光标可能离开分隔条，统一整页光标。 */
+.resizing-h,
+.resizing-h * {
+  cursor: ew-resize !important;
+}
+
+.resizing-v,
+.resizing-v * {
+  cursor: ns-resize !important;
+}

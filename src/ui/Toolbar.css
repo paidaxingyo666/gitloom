@@ -1,0 +1,60 @@
+.toolbar {
+  display: flex;
+  position: relative;
+  flex: 0 1 auto;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  padding: 5px 7px;
+  overflow: hidden;
+}
+
+.toolbar-vertical {
+  flex-direction: column;
+  min-height: 0;
+  padding: 7px 5px;
+}
+
+.toolbar-large {
+  gap: 6px;
+  padding: 5px;
+}
+
+.tb-item {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+}
+
+.tb-sep {
+  width: 1px;
+  height: 16px;
+  background: var(--separator);
+}
+
+.toolbar-large .tb-sep {
+  height: 20px;
+  background: var(--toolbar-separator);
+}
+
+.toolbar-vertical .tb-sep {
+  width: 16px;
+  height: 1px;
+}
+
+.tb-more {
+  display: inline-flex;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  align-items: center;
+  margin-left: 2px;
+}
+
+.toolbar-vertical .tb-more {
+  right: 0;
+  bottom: auto;
+  left: 0;
+  justify-content: center;
+  margin: 2px 0 0;
+}

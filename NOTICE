@@ -1,0 +1,18 @@
+GitLoom
+
+This software includes code and icons derived from IntelliJ IDEA Community Edition.
+Copyright (C) JetBrains s.r.o.
+https://www.jetbrains.com/opensource/idea/
+Licensed under the Apache License, Version 2.0.
+
+Parts of the following were ported from IntelliJ IDEA Community Edition (Java/Kotlin)
+to Rust/TypeScript and modified:
+  - text comparison and merge algorithms and their test cases (crates/gitcore/src/modules/diff)
+  - commit graph algorithms (crates/gitcore/src/modules/log/graph)
+  - patch application (crates/gitcore/src/modules/patch)
+  - file and selection history (crates/gitcore/src/modules/history)
+  - push specification matching (crates/gitcore/src/modules/sync)
+  - interactive rebase model (src/features/rewrite/todoModel.ts)
+The icons in src/ui/icons come from the same project.
+
+GitLoom is not affiliated with or endorsed by JetBrains s.r.o.

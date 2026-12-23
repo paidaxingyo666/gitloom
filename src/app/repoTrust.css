@@ -1,0 +1,21 @@
+.trust-text {
+  margin: 0 0 8px;
+}
+
+.trust-list {
+  max-height: 40vh;
+  overflow: auto;
+}
+
+.trust-root {
+  margin-top: 6px;
+  font-weight: var(--font-weight-bold);
+  overflow-wrap: anywhere;
+}
+
+/* 命令必须完整可见，不能截断。 */
+.trust-item {
+  margin-top: 4px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
